@@ -2374,17 +2374,17 @@
       canvas.height = 1024;
       const ctx = canvas.getContext('2d');
 
-      // Authentic dark charcoal slate-grey granite matrix (exact replica of user physical stone)
+      // Authentic dark charcoal slate-grey granite matrix
       ctx.fillStyle = '#373d43';
       ctx.fillRect(0, 0, 1024, 1024);
 
       // 1. Natural flowing gneissic foliation bands (matching user stone photos)
-      for (let i = 0; i < 35; i++) {
+      for (let i = 0; i < 40; i++) {
         const x = Math.random() * 1024;
         const y = Math.random() * 1024;
-        const radX = 180 + Math.random() * 320;
-        const radY = 60 + Math.random() * 120;
-        const grad = ctx.createRadialGradient(x, y, 10, x, y, radX);
+        const radX = 120 + Math.random() * 220;
+        const radY = 40 + Math.random() * 80;
+        const grad = ctx.createRadialGradient(x, y, 8, x, y, radX);
         const col = Math.random() > 0.5 ? 'rgba(42, 48, 54, 0.65)' : 'rgba(72, 80, 86, 0.45)';
         grad.addColorStop(0, col);
         grad.addColorStop(1, 'rgba(55, 61, 67, 0)');
@@ -2394,43 +2394,44 @@
         ctx.fill();
       }
 
-      // 2. Large organic quartz/feldspar crystal formations (matching large nodule in user photo)
-      for (let i = 0; i < 12; i++) {
+      // 2. Realistic small-scale organic quartz/feldspar pearls (scaled for full 10ft x 2ft slab)
+      // Pearls are small oval shapes (~0.75 in to 1.2 in in real life, not giant blobs)
+      for (let i = 0; i < 48; i++) {
         const x = Math.random() * 1024;
         const y = Math.random() * 1024;
-        const radX = 35 + Math.random() * 60;
-        const radY = 22 + Math.random() * 40;
-        const grad = ctx.createRadialGradient(x, y, 4, x, y, Math.max(radX, radY));
-        const alpha = 0.50 + Math.random() * 0.30;
+        const radX = 10 + Math.random() * 12; // small realistic oval pearls
+        const radY = 6 + Math.random() * 8;
+        const grad = ctx.createRadialGradient(x, y, 2, x, y, Math.max(radX, radY));
+        const alpha = 0.48 + Math.random() * 0.28;
         grad.addColorStop(0, 'rgba(205, 214, 220, ' + alpha + ')');
-        grad.addColorStop(0.5, 'rgba(165, 175, 182, ' + (alpha * 0.60) + ')');
+        grad.addColorStop(0.55, 'rgba(165, 175, 182, ' + (alpha * 0.55) + ')');
         grad.addColorStop(0.85, 'rgba(115, 124, 130, ' + (alpha * 0.20) + ')');
         grad.addColorStop(1, 'rgba(65, 73, 79, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.ellipse(x, y, radX, radY, (Math.random() - 0.5) * 0.8, 0, Math.PI * 2);
+        ctx.ellipse(x, y, radX, radY, (Math.random() - 0.5) * 0.9, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 3. Medium organic crystalline clusters (zero small white dots)
-      for (let i = 0; i < 28; i++) {
+      // 3. Dense fine-to-medium organic crystalline clusters (rich authentic stone pattern)
+      for (let i = 0; i < 75; i++) {
         const x = Math.random() * 1024;
         const y = Math.random() * 1024;
-        const radX = 18 + Math.random() * 26;
-        const radY = 12 + Math.random() * 20;
-        const grad = ctx.createRadialGradient(x, y, 2, x, y, Math.max(radX, radY));
-        const alpha = 0.40 + Math.random() * 0.30;
+        const radX = 5 + Math.random() * 7;
+        const radY = 3 + Math.random() * 5;
+        const grad = ctx.createRadialGradient(x, y, 1, x, y, Math.max(radX, radY));
+        const alpha = 0.38 + Math.random() * 0.26;
         grad.addColorStop(0, 'rgba(195, 204, 210, ' + alpha + ')');
-        grad.addColorStop(0.6, 'rgba(150, 160, 166, ' + (alpha * 0.50) + ')');
+        grad.addColorStop(0.6, 'rgba(150, 160, 166, ' + (alpha * 0.45) + ')');
         grad.addColorStop(1, 'rgba(80, 88, 94, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.ellipse(x, y, radX, radY, (Math.random() - 0.5) * 0.6, 0, Math.PI * 2);
+        ctx.ellipse(x, y, radX, radY, (Math.random() - 0.5) * 0.7, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Note: All small white dots and artificial noise speckles completely eliminated.
-      // 100% authentic replica of the natural quarry granite sample.
+      // Note: All pearls properly scaled for an 8ft - 10ft architectural slab.
+      // Zero oversized dots, zero tiny noise speckles.
 
       const tex = new THREE.CanvasTexture(canvas);
       tex.wrapS = THREE.RepeatWrapping;
@@ -2642,7 +2643,7 @@
     // =========================================================================
     // 4. METRIC PROPORTIONAL UV MAPPING (MATCHES BLENDER'S 3D OBJECT SPACE)
     // =========================================================================
-    function applyMetricUVs(geo, width, height, depth, worldX, worldY, worldZ, scale = 1.15) {
+    function applyMetricUVs(geo, width, height, depth, worldX, worldY, worldZ, scale = 0.58) {
       const uv = geo.attributes.uv;
       const arr = uv.array;
 
@@ -2766,7 +2767,7 @@
 
       const geo = new THREE.BoxGeometry(dx, dz, dy);
       if (mat === graniteMaterial) {
-        applyMetricUVs(geo, dx, dz, dy, Math.min(x1, x2), Math.min(y1, y2), Math.min(z1, z2), 1.15);
+        applyMetricUVs(geo, dx, dz, dy, Math.min(x1, x2), Math.min(y1, y2), Math.min(z1, z2), 0.58);
       }
       const mesh = new THREE.Mesh(geo, mat);
       mesh.name = name;
