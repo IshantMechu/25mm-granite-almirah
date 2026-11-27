@@ -1709,6 +1709,31 @@
       align-items: center;
       gap: 6px;
     }
+    .btn-inspector-dup {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f5f5f7;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-inspector-dup:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.30);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .btn-inspector-dup:active {
+      transform: scale(0.96);
+    }
+
     .btn-inspector-trash {
       background: rgba(255, 75, 75, 0.15);
       border: 1px solid rgba(255, 75, 75, 0.30);
@@ -2349,8 +2374,8 @@
       canvas.height = 1024;
       const ctx = canvas.getContext('2d');
 
-      // Authentic dark-medium slate-grey granite matrix (from real physical stone sample)
-      ctx.fillStyle = '#545c62';
+      // Authentic dark charcoal slate-grey granite matrix (a little darker than Blender)
+      ctx.fillStyle = '#3c4349';
       ctx.fillRect(0, 0, 1024, 1024);
 
       // 1. Natural broad tonal cloudy shifts (macro mineral density in raw stone)
@@ -2359,47 +2384,60 @@
         const y = Math.random() * 1024;
         const rad = 140 + Math.random() * 240;
         const grad = ctx.createRadialGradient(x, y, 10, x, y, rad);
-        const col = Math.random() > 0.5 ? 'rgba(64, 72, 78, 0.55)' : 'rgba(102, 110, 116, 0.45)';
+        const col = Math.random() > 0.5 ? 'rgba(46, 52, 58, 0.65)' : 'rgba(74, 82, 88, 0.45)';
         grad.addColorStop(0, col);
-        grad.addColorStop(1, 'rgba(84, 92, 98, 0)');
+        grad.addColorStop(1, 'rgba(60, 67, 73, 0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, 1024, 1024);
       }
 
-      // 2. Large soft organic mineral pearls & cloud patches (Matching real quartz/feldspar nodules)
-      for (let i = 0; i < 30; i++) {
+      // 2. Large ununiform organic mineral pearls (matching Blender Voronoi nodules)
+      for (let i = 0; i < 24; i++) {
         const x = Math.random() * 1024;
         const y = Math.random() * 1024;
-        const rad = 30 + Math.random() * 55;
+        const rad = 28 + Math.random() * 48;
         const grad = ctx.createRadialGradient(x, y, 2, x, y, rad);
-        const alpha = 0.50 + Math.random() * 0.40;
-        grad.addColorStop(0, `rgba(224, 230, 234, ${alpha})`);
-        grad.addColorStop(0.4, `rgba(198, 206, 210, ${alpha * 0.65})`);
-        grad.addColorStop(0.8, `rgba(155, 164, 168, ${alpha * 0.25})`);
-        grad.addColorStop(1, 'rgba(110, 118, 122, 0)');
+        const alpha = 0.55 + Math.random() * 0.35;
+        grad.addColorStop(0, `rgba(215, 222, 228, ${alpha})`);
+        grad.addColorStop(0.45, `rgba(180, 188, 194, ${alpha * 0.65})`);
+        grad.addColorStop(0.8, `rgba(135, 144, 150, ${alpha * 0.25})`);
+        grad.addColorStop(1, 'rgba(90, 98, 104, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.ellipse(x, y, rad, rad * (0.75 + Math.random() * 0.5), Math.random() * Math.PI, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 3. Medium organic mineral pearls (Only natural medium-sized nodules, zero tiny dots)
-      for (let i = 0; i < 60; i++) {
+      // 3. Medium ununiform crystalline pearls
+      for (let i = 0; i < 65; i++) {
         const x = Math.random() * 1024;
         const y = Math.random() * 1024;
-        const rad = 14 + Math.random() * 22;
+        const rad = 12 + Math.random() * 20;
         const grad = ctx.createRadialGradient(x, y, 1, x, y, rad);
-        const alpha = 0.45 + Math.random() * 0.40;
-        grad.addColorStop(0, `rgba(232, 238, 242, ${alpha})`);
-        grad.addColorStop(0.5, `rgba(202, 210, 215, ${alpha * 0.50})`);
-        grad.addColorStop(1, 'rgba(145, 153, 158, 0)');
+        const alpha = 0.50 + Math.random() * 0.40;
+        grad.addColorStop(0, `rgba(226, 233, 238, ${alpha})`);
+        grad.addColorStop(0.5, `rgba(188, 196, 202, ${alpha * 0.50})`);
+        grad.addColorStop(1, 'rgba(120, 128, 134, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(x, y, rad, rad * (0.8 + Math.random() * 0.4), Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Small ununiform mineral pearls (raw granite crystalline clusters)
+      for (let i = 0; i < 85; i++) {
+        const x = Math.random() * 1024;
+        const y = Math.random() * 1024;
+        const rad = 5 + Math.random() * 7;
+        const grad = ctx.createRadialGradient(x, y, 0.5, x, y, rad);
+        const alpha = 0.40 + Math.random() * 0.35;
+        grad.addColorStop(0, `rgba(235, 240, 245, ${alpha})`);
+        grad.addColorStop(1, 'rgba(140, 148, 154, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(x, y, rad, 0, Math.PI * 2);
         ctx.fill();
       }
-
-      // Note: Small dots completely eliminated as confirmed by actual physical stone samples.
 
       const tex = new THREE.CanvasTexture(canvas);
       tex.wrapS = THREE.RepeatWrapping;
@@ -2452,11 +2490,11 @@
 
     const graniteMaterial = new THREE.MeshStandardMaterial({
       map: proceduralGraniteTex,
-      roughness: 0.88,
+      roughness: 0.86,
       metalness: 0.02,
-      color: 0xdedede, // subtle deepening so raw stone texture has rich slate weight
+      color: 0xffffff,
       bumpMap: proceduralGraniteTex,
-      bumpScale: 0.005
+      bumpScale: 0.004
     });
 
     // Load authentic 2048x2048 stone texture rendered directly from the Blender Cycles shader
@@ -3226,9 +3264,9 @@
         name = "1\" Vertical Divider Slab";
         icon = "📐";
         defaultW = T;
-        defaultH = zMaxTop - zBaseTop;
+        defaultH = customParams.h !== undefined ? customParams.h : (zMaxTop - zBaseTop);
         defaultX = customParams.x !== undefined ? customParams.x : (T + (usableW / 3.0));
-        defaultZ = zBaseTop;
+        defaultZ = customParams.z !== undefined ? customParams.z : zBaseTop;
       } else if (type === 'horizontal_partition') {
         name = "1\" Horizontal Shelf Slab";
         icon = "📏";
@@ -3456,15 +3494,35 @@
     function duplicateSelectedItem() {
       if (!selectedItem) return;
       const W = currentDimensions.width;
-      const offset = 0.15; // 6 inches offset
-      const newX = Math.min(W - 2 * T - selectedItem.w, selectedItem.x + offset);
+      const H = currentDimensions.height;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+      const offset = 0.1524; // 6 inches offset
+
+      let newX = selectedItem.x;
+      let newZ = selectedItem.z;
+
+      if (selectedItem.type === 'vertical_partition') {
+        newX = selectedItem.x + offset;
+        if (newX + selectedItem.w > W - T) {
+          newX = Math.max(T, selectedItem.x - offset);
+        }
+      } else if (selectedItem.type === 'horizontal_partition') {
+        newZ = selectedItem.z + offset;
+        if (newZ + selectedItem.h > zMaxTop) {
+          newZ = Math.max(zBaseTop, selectedItem.z - offset);
+        }
+      } else {
+        newX = Math.min(W - T - selectedItem.w, selectedItem.x + offset);
+      }
+
       addCustomModule(selectedItem.type, {
         x: newX,
-        z: selectedItem.z,
+        z: newZ,
         w: selectedItem.w,
         h: selectedItem.h
       });
-      showToast(`Duplicated: ${selectedItem.name}`);
+      showToast(`Duplicated: ${selectedItem.name || 'Slab'}`);
     }
 
     // Update Live Sliders and Feet & Inches Badges in Dock
@@ -3524,16 +3582,34 @@
         selectedItem.z = zBaseTop + ratio * maxRangeZ;
       } else if (prop === 'w') {
         const maxRangeW = Math.max(0.01, W - 2*T - 0.20);
-        selectedItem.w = 0.20 + ratio * maxRangeW;
-        if (selectedItem.x + selectedItem.w > W - T) {
-          selectedItem.x = W - T - selectedItem.w;
-        }
+        const oldW = selectedItem.w;
+        const midX = selectedItem.x + oldW / 2.0; // Keep horizontal center fixed
+        const newW = 0.20 + ratio * maxRangeW;
+        let newX = midX - newW / 2.0;
+        if (newX < T) newX = T;
+        if (newX + newW > W - T) newX = W - T - newW;
+        selectedItem.w = newW;
+        selectedItem.x = newX;
+        document.getElementById('dock-val-w').innerText = mToFtIn(selectedItem.w).text;
+        document.getElementById('dock-val-x').innerText = mToFtIn(selectedItem.x).text;
+        const maxRangeX = Math.max(0.01, W - 2*T - selectedItem.w);
+        const progressX = Math.max(0, Math.min(1, (selectedItem.x - T) / maxRangeX));
+        document.getElementById('dock-slider-x').value = Math.round(progressX * 1000);
       } else if (prop === 'h') {
         const maxRangeH = Math.max(0.01, (zMaxTop - zBaseTop) - 0.15);
-        selectedItem.h = 0.15 + ratio * maxRangeH;
-        if (selectedItem.z + selectedItem.h > zMaxTop) {
-          selectedItem.z = zMaxTop - selectedItem.h;
-        }
+        const oldH = selectedItem.h;
+        const midZ = selectedItem.z + oldH / 2.0; // Keep vertical center fixed (shrinks equally from both sides)
+        const newH = 0.15 + ratio * maxRangeH;
+        let newZ = midZ - newH / 2.0;
+        if (newZ < zBaseTop) newZ = zBaseTop;
+        if (newZ + newH > zMaxTop) newZ = zMaxTop - newH;
+        selectedItem.h = newH;
+        selectedItem.z = newZ;
+        document.getElementById('dock-val-h').innerText = mToFtIn(selectedItem.h).text;
+        document.getElementById('dock-val-z').innerText = mToFtIn(selectedItem.z - PLINTH_H).text;
+        const maxRangeZ = Math.max(0.01, zMaxTop - zBaseTop - selectedItem.h);
+        const progressZ = Math.max(0, Math.min(1, (selectedItem.z - zBaseTop) / maxRangeZ));
+        document.getElementById('dock-slider-z').value = Math.round(progressZ * 1000);
       }
 
       renderCustomItem(selectedItem);
@@ -3549,9 +3625,35 @@
 
     function stepItemDim(dim, delta) {
       if (!selectedItem) return;
-      if (dim === 'w') selectedItem.w = Math.max(0.15, selectedItem.w + delta);
-      if (dim === 'h') selectedItem.h = Math.max(0.15, selectedItem.h + delta);
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+
+      if (dim === 'h') {
+        const oldH = selectedItem.h;
+        const maxH = zMaxTop - zBaseTop;
+        const newH = Math.max(0.15, Math.min(maxH, oldH + delta));
+        const midZ = selectedItem.z + oldH / 2.0; // Shrink/expand equally from both sides
+        let newZ = midZ - newH / 2.0;
+        if (newZ < zBaseTop) newZ = zBaseTop;
+        if (newZ + newH > zMaxTop) newZ = zMaxTop - newH;
+        selectedItem.h = newH;
+        selectedItem.z = newZ;
+      }
+      if (dim === 'w') {
+        const oldW = selectedItem.w;
+        const maxW = W - 2 * T;
+        const newW = Math.max(0.15, Math.min(maxW, oldW + delta));
+        const midX = selectedItem.x + oldW / 2.0; // Center-anchored width resizing
+        let newX = midX - newW / 2.0;
+        if (newX < T) newX = T;
+        if (newX + newW > W - T) newX = W - T - newW;
+        selectedItem.w = newW;
+        selectedItem.x = newX;
+      }
       renderCustomItem(selectedItem);
+      updateDockValues();
     }
 
     // Build Contextual Quick Presets in Dock
@@ -4653,6 +4755,10 @@
         </div>
       </div>
       <div class="inspector-header-buttons">
+        <button class="btn-inspector-dup" id="btn-dock-dup" onclick="duplicateSelectedItem()" title="Duplicate Slab (Creates a copy next to this slab)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+          <span>Duplicate</span>
+        </button>
         <button class="btn-inspector-trash" id="btn-dock-delete" onclick="deleteSelectedItem()" title="Delete Partition">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18m-2 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
         </button>
@@ -4662,6 +4768,14 @@
 
     <!-- Clean Vertical Controls Stack -->
     <div class="inspector-controls-stack">
+      <!-- Quick Duplicate Action Bar -->
+      <div style="display: flex; gap: 8px; margin-bottom: 4px;">
+        <button class="btn-inspector-dup" style="flex: 1; height: 34px; justify-content: center; font-size: 13px; font-weight: 600; background: rgba(212, 175, 55, 0.14); border-color: rgba(212, 175, 55, 0.35); color: #ffd700;" onclick="duplicateSelectedItem()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+          <span>Duplicate Slab</span>
+        </button>
+      </div>
+
       <!-- 1. Position Slider (Left / Right for vertical, Up / Down for horizontal) -->
       <div class="inspector-control-card" id="dock-group-pos-x">
         <div class="control-header-row">
