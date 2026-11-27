@@ -2375,7 +2375,7 @@
       const ctx = canvas.getContext('2d');
 
       // Authentic slate-grey granite matrix matching Blender Cycles shader
-      ctx.fillStyle = '#4e565c';
+      ctx.fillStyle = '#363c42'; // Darker neutral slate matrix, zero yellow
       ctx.fillRect(0, 0, 1024, 1024);
 
       // 1. Natural broad tonal cloudy shifts (macro mineral density across slab)
@@ -4164,13 +4164,13 @@
     // =========================================================================
     // SUBDUED ARCHITECTURAL LIGHTING SYSTEM (NATURAL CONTRAST & STONE TEXTURE)
     // =========================================================================
-    // 1. Soft Ambient Natural Sky & Floor Bounce Light (lowered to show raw stone texture)
-    const hemiLight = new THREE.HemisphereLight(0xf4efe8, 0x453a32, 0.68);
+    // 1. Soft Ambient Natural Sky & Floor Bounce Light (neutral daylight, zero yellow)
+    const hemiLight = new THREE.HemisphereLight(0xedf2f7, 0x26282b, 0.68);
     hemiLight.position.set(0, 12, 0);
     scene.add(hemiLight);
 
-    // 2. Main Architectural Sun / Window Key Light (calibrated soft daylight)
-    const sunLight = new THREE.DirectionalLight(0xfff7ee, 0.98);
+    // 2. Main Architectural Sun / Window Key Light (calibrated neutral studio daylight)
+    const sunLight = new THREE.DirectionalLight(0xf8fafc, 0.98);
     sunLight.position.set(3.5, 6.0, 4.2);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
@@ -4186,12 +4186,12 @@
     scene.add(sunLight);
 
     // 3. Opposite Soft Window Diffuse Fill
-    const fillLight = new THREE.DirectionalLight(0xe0e6ec, 0.45);
+    const fillLight = new THREE.DirectionalLight(0xe4eaf0, 0.45);
     fillLight.position.set(-4.0, 3.5, 3.5);
     scene.add(fillLight);
 
-    // 4. Ground Warm Bounce Light
-    const floorBounce = new THREE.DirectionalLight(0xf0e4d6, 0.22);
+    // 4. Ground Neutral Bounce Light (cool dark slate bounce, zero yellow/peach)
+    const floorBounce = new THREE.DirectionalLight(0xd5dbe2, 0.20);
     floorBounce.position.set(0, -2.0, 2.5);
     scene.add(floorBounce);
 
@@ -4209,7 +4209,7 @@
       // Add downlights pointing down into the bays
       const xPositions = [W * 0.22, W * 0.50, W * 0.78];
       xPositions.forEach(xPos => {
-        const spot = new THREE.SpotLight(0xffeedb, ceilingLightOn ? 0.75 : 0.0);
+        const spot = new THREE.SpotLight(0xf0f5fa, ceilingLightOn ? 0.75 : 0.0);
         spot.position.set(xPos, H + 0.55, D * 0.85);
         spot.target.position.set(xPos, H * 0.45, D * 0.2);
         spot.angle = Math.PI / 4.0;
