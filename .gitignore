@@ -1,3 +1,7 @@
+# Root-level temporary render images and crops
+/*.jpg
+/*.png
+
 # Blender binary 3D files
 *.blend
 *.blend1
