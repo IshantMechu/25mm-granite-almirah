@@ -1,0 +1,4797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Custom 1" Raw Granite Almirah Studio | Feet & Inches Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body, html {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      position: fixed;
+      background: radial-gradient(circle at 50% 45%, #2a221c 0%, #1c1613 60%, #120e0c 100%);
+      font-family: 'Outfit', sans-serif;
+      color: #ede5dc;
+    }
+
+    #webgl-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      position: absolute;
+      top: 20px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .brand {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(36, 28, 23, 0.85);
+      backdrop-filter: blur(18px);
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #d4af37, #9a7413);
+      color: #120e0c;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #f7ede2;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .btn-create-main {
+      background: linear-gradient(135deg, #ffd700, #b8860b);
+      color: #120e0c;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.45);
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+    .btn-create-main:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 26px rgba(255, 215, 0, 0.65);
+    }
+
+    .specs-pill {
+      background: rgba(36, 28, 23, 0.85);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 13px;
+      color: #c9bcaf;
+      display: flex;
+      gap: 16px;
+    }
+    .specs-pill span strong {
+      color: #ffd24d;
+    }
+
+    /* Floating Interactive Prompt on Central Round Handle */
+    #handle-prompt {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(32, 24, 19, 0.88);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(212, 175, 55, 0.75);
+      padding: 12px 26px;
+      border-radius: 999px;
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.4), 0 12px 28px rgba(0, 0, 0, 0.6);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: auto;
+    }
+    #handle-prompt:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      border-color: #ffd700;
+      box-shadow: 0 0 55px rgba(255, 215, 0, 0.6), 0 14px 32px rgba(0, 0, 0, 0.7);
+    }
+    .pulse-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      border: 2px solid rgba(212, 175, 55, 0.85);
+      animation: ripple 2.2s infinite ease-out;
+      pointer-events: none;
+    }
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 0.95; }
+      100% { transform: scale(1.35, 1.75); opacity: 0; }
+    }
+    .prompt-icon {
+      font-size: 16px;
+      color: #ffd700;
+    }
+    .prompt-text {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    /* Bottom Control Bar */
+    .bottom-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(34, 26, 21, 0.90);
+      backdrop-filter: blur(20px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      z-index: 10;
+    }
+    .btn-action {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ede5dc;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+    .btn-action:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+    .btn-action.primary {
+      background: linear-gradient(135deg, #d4af37, #966f0d);
+      color: #14100c;
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+    }
+    .btn-action.primary:hover {
+      background: linear-gradient(135deg, #ffd700, #b38612);
+      box-shadow: 0 6px 24px rgba(255, 215, 0, 0.55);
+    }
+    .btn-action.highlight {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.4);
+      color: #ffd700;
+    }
+
+    /* Floating Status / AI Notification Toast */
+    #status-toast {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(36, 28, 23, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #f7ede2;
+      z-index: 10;
+      opacity: 0;
+      transition: all 0.5s ease;
+      pointer-events: none;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       MODAL: CREATE YOUR ALMIRAH & DIMENSION PICKER (FEET & INCHES)
+       ========================================================================= */
+    #modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(14, 10, 8, 0.82);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    #modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+    .modal-card {
+      background: rgba(34, 26, 21, 0.96);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 24px;
+      width: 660px;
+      max-width: 92%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      animation: modalSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalSlide {
+      from { transform: translateY(20px) scale(0.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fbf5ef;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-subtitle {
+      font-size: 13px;
+      color: #bfaea0;
+      margin-top: 4px;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #c9bcaf;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.2s;
+    }
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Dimension Inputs (Feet and Inches) */
+    .dim-section {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .dim-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .dim-row:last-child {
+      margin-bottom: 0;
+    }
+    .dim-label {
+      font-weight: 600;
+      font-size: 14px;
+      color: #ede5dc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 140px;
+    }
+    .dim-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(18, 14, 11, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+    .input-num {
+      width: 44px;
+      background: transparent;
+      border: none;
+      color: #ffd700;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    .unit-tag {
+      font-size: 12px;
+      color: #a49487;
+      font-weight: 500;
+    }
+    .dim-badge {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 13px;
+      color: #ffd700;
+      background: rgba(212, 175, 55, 0.15);
+      padding: 4px 10px;
+      border-radius: 6px;
+      width: 110px;
+      text-align: right;
+    }
+
+    /* Quick Preset Chips */
+    .presets-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .preset-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #c9bcaf;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: 'Space Grotesk', monospace;
+      transition: all 0.2s;
+    }
+    .preset-chip:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.5);
+      color: #ffd700;
+    }
+
+    /* Creation Mode Cards */
+    .mode-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .mode-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mode-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .mode-card.ai-card {
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.12), rgba(36, 28, 23, 0.7));
+    }
+    .mode-card-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .mode-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .mode-card-desc {
+      font-size: 12px;
+      color: #bfaea0;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .btn-card-action {
+      width: 100%;
+      padding: 10px 0;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-card-action.ai-btn {
+      background: linear-gradient(135deg, #ffd700, #b8860b);
+      color: #120e0c;
+    }
+    .btn-card-action.manual-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ede5dc;
+    }
+    .btn-card-action.manual-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* =========================================================================
+       LEFT-SIDE BOX & MODULE LIBRARY DRAWER
+       ========================================================================= */
+    #box-library-drawer {
+      position: absolute;
+      top: 80px;
+      bottom: 85px;
+      left: 28px;
+      width: 330px;
+      background: rgba(32, 24, 19, 0.94);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 20px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6);
+      transform: translateX(-420px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, visibility 0.25s ease;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #box-library-drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffd700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .drawer-close {
+      background: none;
+      border: none;
+      color: #a49487;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .drawer-close:hover {
+      color: #fff;
+    }
+    .drawer-content {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .drawer-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #a49487;
+      margin: 10px 4px 8px;
+    }
+    .box-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+    .box-item:hover {
+      background: rgba(212, 175, 55, 0.08);
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+    .box-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .box-icon {
+      font-size: 20px;
+    }
+    .box-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ede5dc;
+    }
+    .box-dim {
+      font-size: 11px;
+      color: #ffd24d;
+      font-family: 'Space Grotesk', monospace;
+    }
+    .btn-add-box {
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #ffd700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-add-box:hover {
+      background: #ffd700;
+      color: #120e0c;
+    }
+    .drawer-footer {
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      gap: 10px;
+    }
+    .btn-drawer-action {
+      flex: 1;
+      padding: 8px 0;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-drawer-action.danger {
+      background: rgba(235, 87, 87, 0.15);
+      color: #eb5757;
+      border: 1px solid rgba(235, 87, 87, 0.3);
+    }
+    .btn-drawer-action.danger:hover {
+      background: #eb5757;
+      color: #fff;
+    }
+    .btn-drawer-action.ai {
+      background: linear-gradient(135deg, #ffd700, #b8860b);
+      color: #120e0c;
+      font-weight: 700;
+    }
+
+    /* Mobile & Tablet Responsiveness */
+    @media (max-width: 900px) {
+      header {
+        top: max(8px, var(--sat));
+        left: max(8px, var(--sal));
+        right: max(8px, var(--sar));
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        pointer-events: none;
+      }
+      .brand {
+        padding: 5px 12px;
+        gap: 8px;
+        justify-content: space-between;
+        border-radius: 999px;
+        pointer-events: auto;
+      }
+      .brand-badge {
+        font-size: 9px;
+        padding: 2px 7px;
+        letter-spacing: 0.5px;
+      }
+      .brand-title {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+      }
+      .header-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+        align-items: stretch;
+      }
+      .btn-create-main {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 14px;
+        font-size: 12px;
+        border-radius: 999px;
+        pointer-events: auto;
+        gap: 6px;
+      }
+      .specs-pill {
+        padding: 5px 10px;
+        font-size: 10px;
+        gap: 8px;
+        justify-content: center;
+        width: 100%;
+        border-radius: 999px;
+        pointer-events: auto;
+        flex-wrap: wrap;
+      }
+      .specs-pill span {
+        white-space: nowrap;
+      }
+
+      /* Floating Handle Prompt */
+      #handle-prompt {
+        padding: 8px 16px;
+        gap: 6px;
+      }
+      .prompt-icon {
+        font-size: 12px;
+      }
+      .prompt-text {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+      }
+
+      /* Bottom Control Bar on Mobile - Horizontal Touch Scroll */
+      .bottom-bar {
+        bottom: max(10px, var(--sab));
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100vw - 16px);
+        max-width: 520px;
+        padding: 5px 8px;
+        gap: 6px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        background: rgba(30, 22, 17, 0.94);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      }
+      .bottom-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-action {
+        padding: 7px 11px;
+        font-size: 11px;
+        gap: 5px;
+        flex-shrink: 0;
+        border-radius: 999px;
+        min-height: 36px;
+      }
+
+      /* Dimension Modal on Mobile */
+      .modal-card {
+        width: calc(100vw - 16px);
+        max-width: 480px;
+        max-height: 88vh;
+        padding: 16px 14px;
+        border-radius: 20px;
+      }
+      .modal-title {
+        font-size: 17px;
+      }
+      .modal-subtitle {
+        font-size: 11px;
+        margin-bottom: 12px;
+      }
+      .dim-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .dim-inputs {
+        width: 100%;
+      }
+      .dim-slider {
+        flex: 1;
+        height: 7px;
+      }
+      .presets-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .preset-btn {
+        padding: 7px 8px;
+        font-size: 10px;
+      }
+      .modal-actions {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .btn-modal-action {
+        width: 100%;
+        padding: 11px 14px;
+        font-size: 12px;
+        justify-content: center;
+      }
+
+      /* Modular Box Library Drawer as Bottom Sheet on Mobile */
+      #box-library-drawer {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 70vh;
+        border-radius: 22px 22px 0 0;
+        padding-bottom: max(10px, var(--sab));
+        transform: translateY(115%);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.7);
+      }
+      #box-library-drawer.open {
+        transform: translateY(0);
+      }
+      .drawer-header {
+        padding: 14px 16px 10px;
+      }
+      .drawer-content {
+        padding: 10px 14px;
+      }
+      .box-card {
+        padding: 10px 12px;
+      }
+      .box-card-title {
+        font-size: 12px;
+      }
+      .box-card-desc {
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-title {
+        display: none; /* Keep clean on ultra-small screens */
+      }
+      .brand-badge {
+        font-size: 10px;
+        padding: 3px 8px;
+      }
+    }
+  
+    /* Floating Interactive Inspector Dock for Selected Partition or Module */
+    .inspector-dock {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      width: min(92vw, 700px);
+      background: rgba(24, 18, 14, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.15);
+      border-radius: 18px;
+      padding: 16px 20px;
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inspector-dock.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+    }
+
+    .dock-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dock-icon {
+      font-size: 22px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      color: #d4af37;
+    }
+
+    .dock-item-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff6ee;
+      letter-spacing: 0.3px;
+    }
+
+    .dock-dim-badge {
+      font-size: 12px;
+      color: #d4af37;
+      font-family: 'SF Mono', Consolas, monospace;
+      margin-top: 2px;
+    }
+
+    .dock-actions-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-dock-icon {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ede5dc;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-dock-icon:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .btn-dock-icon.danger {
+      color: #ff6b6b;
+      border-color: rgba(255, 107, 107, 0.3);
+    }
+    .btn-dock-icon.danger:hover {
+      background: rgba(255, 107, 107, 0.2);
+    }
+
+    .btn-dock-close {
+      background: none;
+      border: none;
+      color: #a49487;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .btn-dock-close:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .dock-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px 18px;
+    }
+
+    .dock-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dock-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #c9bfb5;
+    }
+
+    .dock-label-row strong {
+      color: #d4af37;
+      font-family: 'SF Mono', Consolas, monospace;
+    }
+
+    .dock-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dock-step-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ede5dc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .dock-step-btn:hover {
+      background: rgba(212, 175, 55, 0.25);
+      color: #d4af37;
+    }
+
+    .dock-slider-row input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+      outline: none;
+    }
+    .dock-slider-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #d4af37;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+    }
+
+    .dock-presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 10px;
+    }
+
+    .dock-preset-btn {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: #e5cb82;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dock-preset-btn:hover {
+      background: #d4af37;
+      color: #1a120c;
+      border-color: #d4af37;
+    }
+
+    .btn-action.partition-btn {
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #ffeed8;
+    }
+    .btn-action.partition-btn:hover {
+      background: rgba(212, 175, 55, 0.35);
+      border-color: #d4af37;
+      transform: translateY(-2px);
+    }
+
+    /* Dragging ghost outline */
+    .box-item[draggable="true"] {
+      cursor: grab;
+    }
+    .box-item[draggable="true"]:active {
+      cursor: grabbing;
+    }
+
+    /* Drag dropzone overlay indicator */
+    #drop-hint-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      display: none;
+      border: 2px dashed rgba(212, 175, 55, 0.8);
+      background: rgba(212, 175, 55, 0.05);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    #drop-hint-overlay.active {
+      display: flex;
+    }
+    #drop-hint-overlay span {
+      background: rgba(26, 20, 16, 0.9);
+      color: #d4af37;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: 1px solid #d4af37;
+    }
+
+  
+    /* Architectural Dimension Callout Badges */
+    #dimensions-overlay-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1100;
+      overflow: hidden;
+      display: none;
+    }
+    #dimensions-overlay-layer.active {
+      display: block;
+    }
+
+    .dim-callout {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(20, 15, 12, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75), 0 0 10px rgba(212, 175, 55, 0.25);
+      border-radius: 8px;
+      padding: 4px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 155px;
+      text-align: center;
+      pointer-events: none;
+      transition: transform 0.08s ease-out;
+    }
+
+    .dim-callout-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: #cbbba8;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .dim-callout-val {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffeed8;
+      font-family: 'SF Mono', Consolas, monospace;
+    }
+
+    .dim-callout-tag {
+      font-size: 8px;
+      color: #d4af37;
+      font-weight: 600;
+    }
+
+    /* Dimension Blueprint Toggle Active State */
+    .btn-action.dim-active, .btn-create-main.dim-active {
+      background: #d4af37 !important;
+      color: #1a120c !important;
+      border-color: #d4af37 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.6) !important;
+    }
+
+    /* Stone Calculator Modal Styles */
+    #stone-calc-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 8, 6, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1500;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    #stone-calc-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .calc-card {
+      width: min(94vw, 820px);
+      max-height: 88vh;
+      background: #1c1511;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(212, 175, 55, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .calc-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .calc-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .calc-subtitle {
+      font-size: 12px;
+      color: #a49487;
+      margin-top: 3px;
+    }
+
+    .calc-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .calc-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .calc-metric-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .calc-metric-label {
+      font-size: 11px;
+      color: #a49487;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .calc-metric-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffeed8;
+      font-family: 'SF Mono', Consolas, monospace;
+    }
+
+    .calc-metric-sub {
+      font-size: 11px;
+      color: #d4af37;
+    }
+
+    .calc-table-wrap {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .calc-table th {
+      background: rgba(212, 175, 55, 0.12);
+      color: #d4af37;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .calc-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #ede5dc;
+    }
+
+    .calc-table tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .calc-table td.dim-col {
+      color: #ffeed8;
+      font-weight: 700;
+      font-family: 'SF Mono', Consolas, monospace;
+    }
+
+    .calc-table td.qty-col {
+      color: #d4af37;
+      font-weight: 700;
+    }
+
+    .calc-footer {
+      padding: 14px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .btn-calc-action {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-calc-action.primary {
+      background: linear-gradient(135deg, #d4af37, #aa8524);
+      color: #1a120c;
+      border: none;
+      font-weight: 700;
+    }
+    .btn-calc-action.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-calc-action.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ede5dc;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .btn-calc-action.secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+  
+    /* =========================================================================
+       APPLE MINIMALIST DESIGN SYSTEM (CLEAN, TRANSPARENT, SPACIOUS)
+       ========================================================================= */
+
+    /* Apple Top Navigation Bar */
+    .apple-header {
+      position: absolute;
+      top: 18px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .apple-brand {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(22, 22, 24, 0.75);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 999px;
+      padding: 8px 18px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s ease;
+    }
+    .apple-brand:hover {
+      background: rgba(22, 22, 24, 0.90);
+      border-color: rgba(255, 255, 255, 0.20);
+    }
+    .brand-mark {
+      font-weight: 800;
+      font-size: 15px;
+      color: #ffd700;
+      letter-spacing: -0.3px;
+    }
+    .brand-sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: #c5beba;
+    }
+
+    .apple-size-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(22, 22, 24, 0.75);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 8px 18px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s ease;
+    }
+    .apple-size-pill:hover {
+      background: rgba(32, 32, 36, 0.88);
+      border-color: rgba(212, 175, 55, 0.4);
+      transform: translateY(-1px);
+    }
+    .size-pill-icon { font-size: 14px; }
+    .size-pill-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f7ede2;
+      font-family: 'SF Mono', Consolas, monospace;
+      letter-spacing: 0.2px;
+    }
+    .size-pill-edit {
+      font-size: 11px;
+      color: #d4af37;
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    .apple-header-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-apple-ai {
+      background: linear-gradient(135deg, #d4af37, #9e7512);
+      color: #120e0a;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-apple-ai:hover {
+      background: linear-gradient(135deg, #ffd700, #b58816);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.45);
+    }
+    .btn-apple-glass {
+      background: rgba(22, 22, 24, 0.75);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ede5dc;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-apple-glass:hover {
+      background: rgba(36, 36, 40, 0.88);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Apple Minimalist Centered Dock */
+    .apple-dock-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .apple-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(22, 22, 24, 0.80);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 6px 10px;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .dock-btn {
+      background: transparent;
+      border: none;
+      color: #c7beba;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .dock-btn:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+    }
+    .dock-btn.active, .dock-btn.dim-active {
+      background: #d4af37 !important;
+      color: #120e0a !important;
+      font-weight: 700;
+    }
+    .dock-btn.primary-action {
+      background: rgba(212, 175, 55, 0.18);
+      color: #ffd700;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      font-weight: 600;
+    }
+    .dock-btn.primary-action:hover {
+      background: rgba(212, 175, 55, 0.30);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .dock-btn-icon { font-size: 15px; }
+
+    /* Secondary Camera Dock (Right of Centered Dock) */
+    .apple-camera-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      background: rgba(22, 22, 24, 0.80);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+    .camera-pill-btn {
+      background: transparent;
+      border: none;
+      color: #8c8580;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .camera-pill-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Apple Sleek Partition Popover */
+    .apple-popover {
+      position: absolute;
+      bottom: 66px;
+      left: 10px;
+      width: 240px;
+      background: rgba(26, 26, 28, 0.94);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1500;
+    }
+    .apple-popover.open {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .popover-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+      width: 100%;
+      font-family: inherit;
+    }
+    .popover-item:hover {
+      background: rgba(255, 255, 255, 0.10);
+    }
+    .popover-icon {
+      font-size: 20px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.15);
+      border-radius: 8px;
+    }
+    .popover-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff6ee;
+    }
+    .popover-text span {
+      display: block;
+      font-size: 11px;
+      color: #9c9189;
+      margin-top: 1px;
+    }
+    .popover-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 4px 6px;
+    }
+
+    /* Apple Right-Side Inspector Panel (Unobstructed View) */
+    .apple-inspector-panel {
+      position: fixed;
+      top: 88px;
+      right: 28px;
+      width: 330px;
+      max-height: calc(100vh - 160px);
+      overflow-y: auto;
+      background: rgba(24, 24, 27, 0.82);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+      padding: 18px;
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(35px);
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .apple-inspector-panel.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+    }
+    .inspector-title-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .inspector-icon {
+      font-size: 20px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.30);
+      border-radius: 10px;
+      color: #ffd700;
+    }
+    .inspector-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff6ee;
+    }
+    .inspector-subtitle {
+      font-size: 11px;
+      color: #a49487;
+    }
+
+    .inspector-header-buttons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-inspector-trash {
+      background: rgba(255, 75, 75, 0.15);
+      border: 1px solid rgba(255, 75, 75, 0.30);
+      color: #ff6b6b;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-inspector-trash:hover {
+      background: rgba(255, 75, 75, 0.28);
+      color: #ff4d4d;
+    }
+    .btn-inspector-close {
+      background: none;
+      border: none;
+      color: #a49487;
+      font-size: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .btn-inspector-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .inspector-controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .inspector-control-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .control-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .control-label {
+      font-size: 12px;
+      color: #c7beba;
+      font-weight: 500;
+    }
+    .control-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffd700;
+      font-family: 'SF Mono', Consolas, monospace;
+    }
+    .slider-touch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-stepper {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ede5dc;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .btn-stepper:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .apple-range {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 2px;
+      outline: none;
+    }
+    .apple-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .apple-range::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .inspector-presets-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .presets-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9c9189;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .segmented-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .dock-preset-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ede5dc;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .dock-preset-btn:hover {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #ffd700;
+    }
+
+    /* Minimalist Apple Dimension Callout Badges */
+    .dim-callout {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(22, 22, 24, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      border-radius: 999px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      transition: transform 0.08s ease-out;
+      white-space: nowrap;
+    }
+    .dim-callout-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: #a49487;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .dim-callout-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd700;
+      font-family: 'SF Mono', Consolas, monospace;
+    }
+    .dim-callout-tag {
+      display: none; /* Hide confusing technical jargon tags for beginners */
+    }
+
+    /* Mobile Adaptations */
+    @media (max-width: 768px) {
+      .apple-header {
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        gap: 6px;
+      }
+      .brand-sub { display: none; }
+      .apple-size-pill { padding: 6px 12px; font-size: 11px; }
+      .btn-apple-ai { padding: 6px 12px; font-size: 11px; }
+      .btn-apple-glass { padding: 6px 12px; font-size: 11px; }
+      
+      .apple-dock-container {
+        bottom: 14px;
+        width: calc(100vw - 20px);
+        justify-content: center;
+      }
+      .apple-dock {
+        padding: 5px 8px;
+        gap: 4px;
+        overflow-x: auto;
+      }
+      .dock-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+        gap: 4px;
+      }
+      .apple-camera-dock { display: none; }
+      
+      .apple-inspector-panel {
+        top: auto;
+        bottom: 74px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-height: 48vh;
+        border-radius: 18px 18px 12px 12px;
+      }
+    }
+
+</style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+  <!-- 3D WebGL Canvas -->
+  <div id="webgl-canvas" ondragover="handleCanvasDragOver(event)" ondragleave="handleCanvasDragLeave(event)" ondrop="handleCanvasDrop(event)">
+        <div id="drop-hint-overlay">
+      <span>📥 Drop to Place Inside Almirah</span>
+    </div>
+  </div>
+
+  <!-- Apple Minimalist Top Navigation -->
+  <div id="dimensions-overlay-layer"></div>
+  <header class="apple-header">
+    <div class="apple-brand" onclick="resetToDefaultView()">
+      <span class="brand-mark">25mm</span>
+      <span class="brand-sub">Architectural Almirah</span>
+    </div>
+
+    <!-- Center Clean Dimension Badge (Click to Change Size) -->
+    <div class="apple-size-pill" id="btn-header-size" onclick="openDimensionsModal()" title="Click to Customize Almirah Dimensions">
+      <span class="size-pill-icon">📐</span>
+      <span class="size-pill-text" id="header-size-summary">7' 0" × 8' 0" × 2' 0"</span>
+      <span class="size-pill-edit">Edit Size ▾</span>
+    </div>
+
+    <!-- Right Quick Actions -->
+    <div class="apple-header-actions">
+      <button class="btn-apple-ai" id="btn-open-create-modal" title="Generate Smart Compartment Layout with AI">
+        <span>✨</span>
+        <span>AI Build</span>
+      </button>
+      <button class="btn-apple-glass" id="btn-header-doors" onclick="toggleGates()" title="Open or Close Front Designer Doors">
+        <span id="header-doors-icon">🚪</span>
+        <span id="header-doors-label">Open Doors</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Notification Toast -->
+  <div id="status-toast">
+    <span id="toast-icon">✦</span>
+    <span id="toast-msg">Welcome to 1" Raw Granite Almirah Studio</span>
+  </div>
+
+  <!-- Interactive Handle Prompt -->
+  <div id="handle-prompt">
+    <div class="pulse-ring"></div>
+    <span class="prompt-icon">✦</span>
+    <span class="prompt-text" id="prompt-label">Click to Open</span>
+  </div>
+
+  <!-- Left-Side Box & Module Library Drawer -->
+  <div id="box-library-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span>📦</span> Box & Module Library
+      </div>
+      <button class="drawer-close" id="btn-close-drawer">✕</button>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-section-title">🧱 1" Granite Partitions (Drag or Add)</div>
+      
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'vertical_partition')">
+        <div class="box-info">
+          <span class="box-icon">📐</span>
+          <div>
+            <div class="box-name">Vertical Partition Slab (1" Granite)</div>
+            <div class="box-dim">Slide anywhere • Resize full or bottom deck</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('vertical_partition')">+ Add</button>
+      </div>
+
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'horizontal_partition')">
+        <div class="box-info">
+          <span class="box-icon">📏</span>
+          <div>
+            <div class="box-name">Horizontal Shelf Slab (1" Granite)</div>
+            <div class="box-dim">Slide up/down • Resize full or bay width</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('horizontal_partition')">+ Add</button>
+      </div>
+
+      <div class="drawer-section-title">Hanging & Wardrobe Bays</div>
+      
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'coat_bay')">
+        <div class="box-info">
+          <span class="box-icon">🧥</span>
+          <div>
+            <div class="box-name">Long Coat & Blazer Bay</div>
+            <div class="box-dim">3' 0" W × 4' 8" H (Brass Rod)</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('coat_bay')">+ Add</button>
+      </div>
+
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'shirt_bay')">
+        <div class="box-info">
+          <span class="box-icon">👔</span>
+          <div>
+            <div class="box-name">Shirt & Jacket Bay</div>
+            <div class="box-dim">2' 8" W × 3' 4" H (Brass Rod)</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('shirt_bay')">+ Add</button>
+      </div>
+
+      <div class="drawer-section-title">Drawers, Security & Organizers</div>
+
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'drawer_unit')">
+        <div class="box-info">
+          <span class="box-icon">🗄️</span>
+          <div>
+            <div class="box-name">Twin Wooden Drawer Unit</div>
+            <div class="box-dim">2' 0" W × 1' 2" H (Walnut & Brass)</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('drawer_unit')">+ Add</button>
+      </div>
+
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'locker_vault')">
+        <div class="box-info">
+          <span class="box-icon">🔒</span>
+          <div>
+            <div class="box-name">Security Locker / Safe Vault</div>
+            <div class="box-dim">1' 8" W × 1' 4" H (Keyhole Plate)</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('locker_vault')">+ Add</button>
+      </div>
+
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'pigeonhole_stack')">
+        <div class="box-info">
+          <span class="box-icon">📦</span>
+          <div>
+            <div class="box-name">Accessories Pigeonhole Stack</div>
+            <div class="box-dim">1' 6" W × 2' 6" H (3 Small Boxes)</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('pigeonhole_stack')">+ Add</button>
+      </div>
+
+      <div class="drawer-section-title">Shelves, Shoes & Lofts</div>
+
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'folded_shelf')">
+        <div class="box-info">
+          <span class="box-icon">👕</span>
+          <div>
+            <div class="box-name">Folded Clothes Shelf</div>
+            <div class="box-dim">2' 4" W × 1' 2" H (1" Granite)</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('folded_shelf')">+ Add</button>
+      </div>
+
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'shoe_cubby')">
+        <div class="box-info">
+          <span class="box-icon">👟</span>
+          <div>
+            <div class="box-name">Dual Shoe & Boot Cubby</div>
+            <div class="box-dim">2' 4" W × 1' 0" H (Divider)</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('shoe_cubby')">+ Add</button>
+      </div>
+
+      <div class="box-item" draggable="true" ondragstart="handleDragStart(event, 'loft_shelf')">
+        <div class="box-info">
+          <span class="box-icon">🧳</span>
+          <div>
+            <div class="box-name">Big Luggage Loft Shelf</div>
+            <div class="box-dim">Full Width × 1' 6" H</div>
+          </div>
+        </div>
+        <button class="btn-add-box" onclick="addCustomModule('loft_shelf')">+ Add</button>
+      </div>
+
+      <div class="drawer-section-title" style="margin-top: 14px;">Placed Modules (<span id="module-count">0</span>)</div>
+      <div id="active-modules-list" style="font-size: 12px; color: #a49487; font-style: italic; padding: 4px;">
+        No custom boxes added yet. Click '+ Add' on any box above.
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn-drawer-action danger" id="btn-clear-modules">Clear All</button>
+      <button class="btn-drawer-action ai" id="btn-fill-ai-drawer">✨ Fill with AI</button>
+    </div>
+  </div>
+
+  <!-- Modal: Create Your Almirah (Size & Mode Selection) -->
+  <div id="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">
+            <span>🛠️</span> Customize Your 1" Raw Granite Almirah
+          </div>
+          <div class="modal-subtitle">Specify your room dimensions in Feet & Inches, then build box-by-box or generate with AI.</div>
+        </div>
+        <button class="modal-close" id="btn-close-modal">✕</button>
+      </div>
+
+      <!-- Dimensions Input Section -->
+      <div class="dim-section">
+        <!-- Height -->
+        <div class="dim-row">
+          <div class="dim-label">
+            <span>↕️</span> Height:
+          </div>
+          <div class="dim-controls">
+            <div class="input-group">
+              <input type="number" id="in-h-ft" class="input-num" value="8" min="5" max="12">
+              <span class="unit-tag">ft</span>
+            </div>
+            <div class="input-group">
+              <input type="number" id="in-h-in" class="input-num" value="0" min="0" max="11">
+              <span class="unit-tag">in</span>
+            </div>
+            <div class="dim-badge" id="badge-height">8' 0" (96")</div>
+          </div>
+        </div>
+
+        <!-- Width -->
+        <div class="dim-row">
+          <div class="dim-label">
+            <span>↔️</span> Width:
+          </div>
+          <div class="dim-controls">
+            <div class="input-group">
+              <input type="number" id="in-w-ft" class="input-num" value="7" min="4" max="16">
+              <span class="unit-tag">ft</span>
+            </div>
+            <div class="input-group">
+              <input type="number" id="in-w-in" class="input-num" value="0" min="0" max="11">
+              <span class="unit-tag">in</span>
+            </div>
+            <div class="dim-badge" id="badge-width">7' 0" (84")</div>
+          </div>
+        </div>
+
+        <!-- Depth -->
+        <div class="dim-row">
+          <div class="dim-label">
+            <span>↗️</span> Depth:
+          </div>
+          <div class="dim-controls">
+            <div class="input-group">
+              <input type="number" id="in-d-ft" class="input-num" value="2" min="1" max="3">
+              <span class="unit-tag">ft</span>
+            </div>
+            <div class="input-group">
+              <input type="number" id="in-d-in" class="input-num" value="0" min="0" max="11">
+              <span class="unit-tag">in</span>
+            </div>
+            <div class="dim-badge" id="badge-depth">2' 0" (24")</div>
+          </div>
+        </div>
+
+        <!-- Quick Dimension Presets -->
+        <div class="presets-container">
+          <span style="font-size: 11px; color: #a49487;">Quick Presets:</span>
+          <button class="preset-chip" onclick="applyPreset(8,0, 7,0, 2,0)">8' 0" × 7' 0" × 2' 0"</button>
+          <button class="preset-chip" onclick="applyPreset(9,0, 8,0, 2,0)">9' 0" × 8' 0" × 2' 0"</button>
+          <button class="preset-chip" onclick="applyPreset(7,0, 5,0, 1,10)">7' 0" × 5' 0" × 1' 10"</button>
+          <button class="preset-chip" onclick="applyPreset(8,6, 10,0, 2,0)">8' 6" × 10' 0" × 2' 0"</button>
+        </div>
+      </div>
+
+      <!-- Creation Modes: AI vs Manual -->
+      <div class="mode-cards">
+        <!-- Mode 1: Create with AI -->
+        <div class="mode-card ai-card" id="card-create-ai">
+          <div>
+            <div class="mode-card-icon">🤖</div>
+            <div class="mode-card-title">Create with AI</div>
+            <div class="mode-card-desc">
+              Intelligent auto-layout: fits long coats, shirts, twin wooden drawers, security locker, small accessories pigeonholes, shoe cubbies & top luggage loft.
+            </div>
+          </div>
+          <button class="btn-card-action ai-btn" id="btn-submit-ai">✨ Generate with AI</button>
+        </div>
+
+        <!-- Mode 2: Build Box by Box -->
+        <div class="mode-card" id="card-build-manual">
+          <div>
+            <div class="mode-card-icon">🛠️</div>
+            <div class="mode-card-title">Build Box by Box</div>
+            <div class="mode-card-desc">
+              Generates an empty 1" granite structure for your exact size, and gives options on the left to add boxes of different sizes.
+            </div>
+          </div>
+          <button class="btn-card-action manual-btn" id="btn-submit-manual">📦 Start Empty Structure</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple Minimalist Floating Dock & Partition Popover -->
+  <div class="apple-dock-container">
+    <!-- Sleek Partition Choice Popover (Directly Above + Partition) -->
+    <div id="partition-popover" class="apple-popover">
+      <button class="popover-item" onclick="quickAddPartition('vertical'); togglePartitionPopover(false);">
+        <span class="popover-icon">📐</span>
+        <div class="popover-text">
+          <strong>Vertical Divider</strong>
+          <span>Full height or bottom deck slab</span>
+        </div>
+      </button>
+      <div class="popover-divider"></div>
+      <button class="popover-item" onclick="quickAddPartition('horizontal'); togglePartitionPopover(false);">
+        <span class="popover-icon">📏</span>
+        <div class="popover-text">
+          <strong>Horizontal Shelf</strong>
+          <span>Full width or single bay shelf</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Apple Centered Floating Dock: 4 Essential Tools -->
+    <nav class="apple-dock">
+      <button class="dock-btn primary-action" id="btn-popover-partition" onclick="togglePartitionPopover()" title="Add 1" Raw Granite Vertical Divider or Shelf">
+        <span class="dock-btn-icon">📐</span>
+        <span class="dock-btn-label">+ Partition</span>
+      </button>
+
+      <button class="dock-btn" id="btn-toggle-boxes-drawer" title="Add Drawers, Security Locker, or Pigeonholes">
+        <span class="dock-btn-icon">📦</span>
+        <span class="dock-btn-label">Storage</span>
+      </button>
+
+      <button class="dock-btn" id="btn-toggle-dimensions" onclick="toggleDimensionsOverlay()" title="Toggle Clean Architectural Dimensions">
+        <span class="dock-btn-icon">📏</span>
+        <span class="dock-btn-label" id="btn-dim-text">Dimensions</span>
+      </button>
+
+      <button class="dock-btn" id="btn-open-stone-calc" onclick="openStoneCalculator()" title="Calculate Exact 1" Granite Slabs Needed">
+        <span class="dock-btn-icon">💎</span>
+        <span class="dock-btn-label">Stone Slabs</span>
+      </button>
+    </nav>
+
+    <!-- Unobtrusive Secondary Camera Pill (Right Corner) -->
+    <div class="apple-camera-dock">
+      <button class="camera-pill-btn active" id="btn-view-front" onclick="switchToFrontView()" title="Front Architectural Elevation">Front</button>
+      <button class="camera-pill-btn" id="btn-view-persp" onclick="switchToPerspectiveView()" title="3D Orbit View">3D Orbit</button>
+    </div>
+  </div>
+
+  <!-- Three.js 3D Engine Script -->
+  <script>
+    // =========================================================================
+    // 1. SCENE, CAMERA, RENDERER WITH WARM BROWNISH BACKGROUND
+    // =========================================================================
+    const container = document.getElementById('webgl-canvas');
+    const scene = new THREE.Scene();
+
+    // =========================================================================
+    // GLOBAL UI STATE & POPOVER HANDLER (DEFINED EARLY)
+    // =========================================================================
+    var isPartitionPopoverOpen = false;
+    function togglePartitionPopover(forceState) {
+      const popover = document.getElementById('partition-popover');
+      if (!popover) return;
+      isPartitionPopoverOpen = (forceState !== undefined) ? forceState : !isPartitionPopoverOpen;
+      if (isPartitionPopoverOpen) {
+        popover.classList.add('open');
+      } else {
+        popover.classList.remove('open');
+      }
+    }
+
+    // Close partition popover when clicking outside
+    window.addEventListener('click', function(e) {
+      if (!e.target.closest('#partition-popover') && !e.target.closest('#btn-popover-partition')) {
+        togglePartitionPopover(false);
+      }
+    });
+
+    
+    // Warm sophisticated luxury bedroom suite interior background
+    scene.background = new THREE.Color(0x241e1a);
+    // Soft atmospheric distance fade
+    scene.fog = new THREE.Fog(0x241e1a, 14, 40);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x241e1a, 1.0);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.98; // Subdued, natural exposure bringing out raw grey stone color & texture
+    if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.maxPolarAngle = Math.PI / 2 + 0.05;
+    controls.minDistance = 1.0;
+    controls.maxDistance = 14.0;
+
+    // =========================================================================
+    // 2. PROCEDURAL & BLENDER-MATCHED TEXTURES (ORGANIC RAW GRANITE & FLUTED WALNUT)
+    // =========================================================================
+    function generateRawGraniteTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+
+      // Authentic dark-medium slate-grey granite matrix (from real physical stone sample)
+      ctx.fillStyle = '#545c62';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      // 1. Natural broad tonal cloudy shifts (macro mineral density in raw stone)
+      for (let i = 0; i < 28; i++) {
+        const x = Math.random() * 1024;
+        const y = Math.random() * 1024;
+        const rad = 140 + Math.random() * 240;
+        const grad = ctx.createRadialGradient(x, y, 10, x, y, rad);
+        const col = Math.random() > 0.5 ? 'rgba(64, 72, 78, 0.55)' : 'rgba(102, 110, 116, 0.45)';
+        grad.addColorStop(0, col);
+        grad.addColorStop(1, 'rgba(84, 92, 98, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1024, 1024);
+      }
+
+      // 2. Large soft organic mineral pearls & cloud patches (Matching real quartz/feldspar nodules)
+      for (let i = 0; i < 30; i++) {
+        const x = Math.random() * 1024;
+        const y = Math.random() * 1024;
+        const rad = 30 + Math.random() * 55;
+        const grad = ctx.createRadialGradient(x, y, 2, x, y, rad);
+        const alpha = 0.50 + Math.random() * 0.40;
+        grad.addColorStop(0, `rgba(224, 230, 234, ${alpha})`);
+        grad.addColorStop(0.4, `rgba(198, 206, 210, ${alpha * 0.65})`);
+        grad.addColorStop(0.8, `rgba(155, 164, 168, ${alpha * 0.25})`);
+        grad.addColorStop(1, 'rgba(110, 118, 122, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Medium organic mineral pearls (Only natural medium-sized nodules, zero tiny dots)
+      for (let i = 0; i < 60; i++) {
+        const x = Math.random() * 1024;
+        const y = Math.random() * 1024;
+        const rad = 14 + Math.random() * 22;
+        const grad = ctx.createRadialGradient(x, y, 1, x, y, rad);
+        const alpha = 0.45 + Math.random() * 0.40;
+        grad.addColorStop(0, `rgba(232, 238, 242, ${alpha})`);
+        grad.addColorStop(0.5, `rgba(202, 210, 215, ${alpha * 0.50})`);
+        grad.addColorStop(1, 'rgba(145, 153, 158, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Note: Small dots completely eliminated as confirmed by actual physical stone samples.
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function generateFlutedWalnutTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#2d1c13';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      for (let i = 0; i < 2000; i++) {
+        const x = Math.random() * 1024;
+        const w = 1 + Math.random() * 3;
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(58, 36, 22, 0.15)' : 'rgba(22, 14, 8, 0.15)';
+        ctx.fillRect(x, 0, w, 1024);
+      }
+
+      const slatW = 24;
+      for (let x = 0; x < 1024; x += slatW) {
+        const grad = ctx.createLinearGradient(x, 0, x + slatW, 0);
+        grad.addColorStop(0.0, 'rgba(0, 0, 0, 0.45)');
+        grad.addColorStop(0.3, 'rgba(88, 55, 34, 0.35)');
+        grad.addColorStop(0.5, 'rgba(115, 74, 45, 0.45)');
+        grad.addColorStop(0.8, 'rgba(64, 38, 24, 0.35)');
+        grad.addColorStop(1.0, 'rgba(0, 0, 0, 0.55)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, 0, slatW, 1024);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(1, 2);
+      return tex;
+    }
+
+    const proceduralGraniteTex = generateRawGraniteTexture();
+    const walnutTexture = generateFlutedWalnutTexture();
+
+    // =========================================================================
+    // 3. PBR MATERIALS
+    // =========================================================================
+    const textureLoader = new THREE.TextureLoader();
+
+    const graniteMaterial = new THREE.MeshStandardMaterial({
+      map: proceduralGraniteTex,
+      roughness: 0.88,
+      metalness: 0.02,
+      color: 0xdedede, // subtle deepening so raw stone texture has rich slate weight
+      bumpMap: proceduralGraniteTex,
+      bumpScale: 0.005
+    });
+
+    // Load authentic 2048x2048 stone texture rendered directly from the Blender Cycles shader
+    textureLoader.load('textures/raw_granite_diffuse.jpg', (tex) => {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(1.0, 1.0);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      graniteMaterial.map = tex;
+      graniteMaterial.needsUpdate = true;
+    });
+
+    textureLoader.load('textures/raw_granite_normal.jpg', (tex) => {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(1.0, 1.0);
+      graniteMaterial.normalMap = tex;
+      graniteMaterial.normalScale = new THREE.Vector2(0.45, 0.45);
+      graniteMaterial.needsUpdate = true;
+    });
+
+    textureLoader.load('textures/raw_granite_roughness.jpg', (tex) => {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(1.0, 1.0);
+      graniteMaterial.roughnessMap = tex;
+      graniteMaterial.needsUpdate = true;
+    });
+
+
+    // =========================================================================
+    // 2B. PROCEDURAL 2'x4' HORIZONTAL WHITE TILES GENERATOR
+    // =========================================================================
+    function generateProceduralWhiteTilesTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+
+      // Crisp porcelain white base
+      ctx.fillStyle = '#fafbfc';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      // Subtle porcelain tone variation
+      ctx.fillStyle = 'rgba(240, 243, 246, 0.3)';
+      ctx.fillRect(0, 0, 1024, 512);
+
+      // 3mm Black Epoxy Joints (crisp dark epoxy filler)
+      ctx.strokeStyle = '#181a1d';
+      ctx.lineWidth = 6;
+
+      // Horizontal joints (2 courses of 2ft high tiles = 512px height each)
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(1024, 0);
+      ctx.moveTo(0, 512); ctx.lineTo(1024, 512);
+      ctx.moveTo(0, 1024); ctx.lineTo(1024, 1024);
+      ctx.stroke();
+
+      // Vertical joints (staggered 50% running bond for 4ft wide tiles)
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(0, 512);
+      ctx.moveTo(1024, 0); ctx.lineTo(1024, 512);
+      ctx.moveTo(512, 512); ctx.lineTo(512, 1024);
+      ctx.stroke();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    // Authentic Finished Residential Room Wall (warm architectural plaster with natural daylight response)
+    // Seamless Room Back Wall (harmonious tone matching the floor and studio environment)
+    const roomWallMaterial = new THREE.MeshStandardMaterial({
+      color: 0x241e1a, // EXACT matching tone as floor and background for seamless studio blend
+      roughness: 0.88,
+      metalness: 0.02
+    });
+
+    // Luxury Designer Wood Door Materials (PBR European Walnut / Teak with organic tree grain)
+    const doorPanelDiffuse = textureLoader.load('textures/designer_wood_diffuse.jpg', (tex) => {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+    });
+    const doorPanelNormal = textureLoader.load('textures/designer_wood_normal.jpg', (tex) => {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+    });
+    const doorPanelRoughness = textureLoader.load('textures/designer_wood_roughness.jpg', (tex) => {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+    });
+
+    // Inset Reeded / Fluted Center Panel Material
+    const doorPanelMaterial = new THREE.MeshStandardMaterial({
+      map: doorPanelDiffuse,
+      normalMap: doorPanelNormal,
+      normalScale: new THREE.Vector2(0.85, 0.85),
+      roughnessMap: doorPanelRoughness,
+      roughness: 0.36,
+      metalness: 0.02
+    });
+
+    // Solid Outer Timber Frame Material (Stiles & Rails)
+    const doorFrameDiffuse = textureLoader.load('textures/designer_frame_diffuse.jpg', (tex) => {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+    });
+    const doorFrameNormal = textureLoader.load('textures/designer_frame_normal.jpg', (tex) => {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+    });
+    const doorFrameMaterial = new THREE.MeshStandardMaterial({
+      map: doorFrameDiffuse,
+      normalMap: doorFrameNormal,
+      normalScale: new THREE.Vector2(0.45, 0.45),
+      roughness: 0.38,
+      metalness: 0.02
+    });
+
+    // Luxury Architectural Champagne Brass Pull Handles & Standoffs
+    const brassMaterial = new THREE.MeshStandardMaterial({
+      color: 0xd8b257, // warm brushed champagne gold
+      metalness: 0.88,
+      roughness: 0.25
+    });
+
+    // Drawer Front matching European Walnut
+    const drawerWoodMat = doorFrameMaterial;
+
+    // Private Security Locker Vault Material
+    const lockerVaultMat = new THREE.MeshStandardMaterial({
+      color: 0x22252a,
+      roughness: 0.55,
+      metalness: 0.4
+    });
+
+    // Warm Earthy Environment Backdrop & Floor
+    const warmBackdropMat = new THREE.MeshStandardMaterial({
+      color: 0x241d18,
+      roughness: 0.85,
+      metalness: 0.0
+    });
+    const warmFloorMat = new THREE.MeshStandardMaterial({
+      color: 0x1d1714,
+      roughness: 0.4,
+      metalness: 0.05
+    });
+
+    // =========================================================================
+    // 4. METRIC PROPORTIONAL UV MAPPING (MATCHES BLENDER'S 3D OBJECT SPACE)
+    // =========================================================================
+    function applyMetricUVs(geo, width, height, depth, worldX, worldY, worldZ, scale = 1.15) {
+      const uv = geo.attributes.uv;
+      const arr = uv.array;
+
+      const x0 = worldX / scale;
+      const x1 = (worldX + width) / scale;
+      const y0 = worldZ / scale;
+      const y1 = (worldZ + height) / scale;
+      const z0 = worldY / scale;
+      const z1 = (worldY + depth) / scale;
+
+      // Face 0: +X face (depth by height)
+      arr[0] = z1; arr[1] = y1;
+      arr[2] = z0; arr[3] = y1;
+      arr[4] = z1; arr[5] = y0;
+      arr[6] = z0; arr[7] = y0;
+
+      // Face 1: -X face (depth by height)
+      arr[8]  = z0; arr[9]  = y1;
+      arr[10] = z1; arr[11] = y1;
+      arr[12] = z0; arr[13] = y0;
+      arr[14] = z1; arr[15] = y0;
+
+      // Face 2: +Y face (Top shelf face: width by depth)
+      arr[16] = x0; arr[17] = z0;
+      arr[18] = x1; arr[19] = z0;
+      arr[20] = x0; arr[21] = z1;
+      arr[22] = x1; arr[23] = z1;
+
+      // Face 3: -Y face (Bottom shelf face: width by depth)
+      arr[24] = x0; arr[25] = z1;
+      arr[26] = x1; arr[27] = z1;
+      arr[28] = x0; arr[29] = z0;
+      arr[30] = x1; arr[31] = z0;
+
+      // Face 4: +Z face (Front edge/face: width by height)
+      arr[32] = x0; arr[33] = y1;
+      arr[34] = x1; arr[35] = y1;
+      arr[36] = x0; arr[37] = y0;
+      arr[38] = x1; arr[39] = y0;
+
+      // Face 5: -Z face (Back edge/face: width by height)
+      arr[40] = x1; arr[41] = y1;
+      arr[42] = x0; arr[43] = y1;
+      arr[44] = x1; arr[45] = y0;
+      arr[46] = x0; arr[47] = y0;
+
+      uv.needsUpdate = true;
+    }
+
+    // =========================================================================
+    // 5. WARDROBE ROOT GROUPS & DYNAMIC GEOMETRY ENGINE
+    // =========================================================================
+    const rootAlmirahGroup = new THREE.Group();
+    scene.add(rootAlmirahGroup);
+
+    const carcassGroup = new THREE.Group();
+    const interiorGroup = new THREE.Group();
+    const doorsGroup = new THREE.Group();
+    rootAlmirahGroup.add(carcassGroup);
+    rootAlmirahGroup.add(interiorGroup);
+    rootAlmirahGroup.add(doorsGroup);
+
+    // Warm Studio Backdrop & Floor Mesh
+    let backdropMesh, floorMesh;
+    function updateEnvironmentMesh(W, H, D) {
+      if (backdropMesh) { scene.remove(backdropMesh); backdropMesh = null; }
+      if (floorMesh) { scene.remove(floorMesh); floorMesh = null; }
+
+      // Seamless Studio Architectural Floor (Generous ground plane blending into horizon)
+      const flGeo = new THREE.PlaneGeometry(60.0, 60.0);
+      flGeo.rotateX(-Math.PI / 2);
+      const roomFloorMat = new THREE.MeshStandardMaterial({
+        color: 0x241e1a, // Cohesive tone perfectly matching back wall and environment
+        roughness: 0.85,
+        metalness: 0.02
+      });
+      floorMesh = new THREE.Mesh(flGeo, roomFloorMat);
+      floorMesh.position.set(W / 2.0, 0.0, D / 2.0 + 1.2);
+      floorMesh.receiveShadow = true;
+      scene.add(floorMesh);
+    }
+
+    // Current Active Parameters (SI meters)
+    const T = 0.0254; // 1 inch Granite slab thickness
+    const PLINTH_H = 0.1016; // 4 inch Plinth base
+    let currentDimensions = {
+      width: 2.1336,  // 7' 0" (84 in)
+      height: 2.4384, // 8' 0" (96 in)
+      depth: 0.6096   // 2' 0" (24 in)
+    };
+
+    let placedCustomBoxes = [];
+    let isGatesOpen = false;
+    let isAnimating = false;
+    let leftDoorPivot, rightDoorPivot, handleSemiL, handleSemiR;
+
+    // Metric UV mapping for 2'x4' horizontal white tiles (4ft wide x 2ft high per tile)
+    function applyTileUVs(geo, width, height) {
+      const uv = geo.attributes.uv;
+      const arr = uv.array;
+      // 1 repeat = 4 feet (1.2192m) in width, and 4 feet (two 2ft courses = 1.2192m) in height
+      const repX = width / 1.2192;
+      const repY = height / 1.2192;
+
+      for (let i = 0; i < arr.length; i += 8) {
+        arr[i] = 0;     arr[i+1] = repY;
+        arr[i+2] = repX; arr[i+3] = repY;
+        arr[i+4] = 0;    arr[i+5] = 0;
+        arr[i+6] = repX; arr[i+7] = 0;
+      }
+      uv.needsUpdate = true;
+    }
+
+    function addBoxMesh(name, x1, y1, z1, x2, y2, z2, mat, parent = interiorGroup) {
+      const dx = Math.abs(x2 - x1);
+      const dy = Math.abs(y2 - y1);
+      const dz = Math.abs(z2 - z1);
+      const cx = (x1 + x2) / 2.0;
+      const cy = (y1 + y2) / 2.0;
+      const cz = (z1 + z2) / 2.0;
+
+      const geo = new THREE.BoxGeometry(dx, dz, dy);
+      if (mat === graniteMaterial) {
+        applyMetricUVs(geo, dx, dz, dy, Math.min(x1, x2), Math.min(y1, y2), Math.min(z1, z2), 1.15);
+      }
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.name = name;
+      mesh.position.set(cx, cz, cy);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    function addRodMesh(name, x1, x2, yPos, zPos, parent = interiorGroup) {
+      const len = Math.abs(x2 - x1);
+      const cx = (x1 + x2) / 2.0;
+      const geo = new THREE.CylinderGeometry(0.013, 0.013, len, 24);
+      geo.rotateZ(Math.PI / 2);
+      const mesh = new THREE.Mesh(geo, brassMaterial);
+      mesh.name = name;
+      mesh.position.set(cx, zPos, yPos);
+      mesh.castShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    // =========================================================================
+    // 6. BUILD EMPTY GRANITE CARCASS (STRUCTURE ONLY)
+    // =========================================================================
+    function buildCarcass(W, H, D) {
+      while(carcassGroup.children.length > 0) {
+        carcassGroup.remove(carcassGroup.children[0]);
+      }
+
+      // Authentic Finished Room Wall (warm plaster bedroom wall matching real construction photo)
+      // Directly behind the granite carcass with generous margins
+      addBoxMesh("Room_Back_Wall", -20.0, -0.020, -0.10, W + 20.0, 0.0, H + 12.0, roomWallMaterial, carcassGroup);
+
+      // Top Cap Slab (1" thick granite)
+      addBoxMesh("Slab_Top_Cap", 0.0, 0.0, H - T, W, D, H, graniteMaterial, carcassGroup);
+
+      // Base Slab (1" thick granite)
+      addBoxMesh("Slab_Base", 0.0, 0.0, PLINTH_H, W, D, PLINTH_H + T, graniteMaterial, carcassGroup);
+
+      // Outer Left Wall (1" thick granite)
+      addBoxMesh("Wall_Outer_L", 0.0, 0.0, PLINTH_H + T, T, D, H - T, graniteMaterial, carcassGroup);
+
+      // Outer Right Wall (1" thick granite)
+      addBoxMesh("Wall_Outer_R", W - T, 0.0, PLINTH_H + T, W, D, H - T, graniteMaterial, carcassGroup);
+
+      // Plinth Skirting Base
+      addBoxMesh("Plinth_Front", 0.0, D - 0.04, 0.0, W, D - 0.015, PLINTH_H, graniteMaterial, carcassGroup);
+      addBoxMesh("Plinth_L", 0.0, 0.0, 0.0, T, D - 0.04, PLINTH_H, graniteMaterial, carcassGroup);
+      addBoxMesh("Plinth_R", W - T, 0.0, 0.0, W, D - 0.04, PLINTH_H, graniteMaterial, carcassGroup);
+
+      updateEnvironmentMesh(W, H, D);
+      if (typeof updateLighting === 'function') updateLighting(W, H, D);
+    }
+
+    // =========================================================================
+    // 7. BUILD DESIGNER WOODEN GATES & SPLIT CENTRAL ROUND HANDLE
+    // =========================================================================
+    function buildDoors(W, H, D) {
+      while(doorsGroup.children.length > 0) {
+        doorsGroup.remove(doorsGroup.children[0]);
+      }
+
+      const DOOR_THICK = 0.024; // 24mm (solid bespoke architectural timber core)
+      const DOOR_Z_BOT = PLINTH_H + T + 0.005;
+      const DOOR_Z_TOP = H - T - 0.005;
+      const DOOR_H = DOOR_Z_TOP - DOOR_Z_BOT;
+      const DOOR_Y = D + 0.003;
+      const GAP_CENTER = 0.004; // 4mm authentic shadow reveal between doors
+      const DOOR_W = (W - 2 * T - GAP_CENTER) / 2.0;
+
+      const FRAME_W = 0.068; // 68mm (~2.75") solid timber stiles & rails
+      const INSET_DEPTH = 0.007; // 7mm recessed center panel creating authentic 3D shadow reveal
+
+      // =======================================================================
+      // LEFT ARCHITECTURAL LUXURY DOOR
+      // =======================================================================
+      leftDoorPivot = new THREE.Group();
+      leftDoorPivot.position.set(T, 0, DOOR_Y);
+      doorsGroup.add(leftDoorPivot);
+
+      const doorLGroup = new THREE.Group();
+      leftDoorPivot.add(doorLGroup);
+
+      // 1. Left Outer Stile (Hinge side)
+      const stileL1 = new THREE.Mesh(new THREE.BoxGeometry(FRAME_W, DOOR_H, DOOR_THICK), doorFrameMaterial);
+      stileL1.position.set(FRAME_W / 2.0, DOOR_Z_BOT + DOOR_H / 2.0, DOOR_THICK / 2.0);
+      stileL1.castShadow = true;
+      stileL1.receiveShadow = true;
+      doorLGroup.add(stileL1);
+
+      // 2. Right Outer Stile (Meeting side)
+      const stileL2 = new THREE.Mesh(new THREE.BoxGeometry(FRAME_W, DOOR_H, DOOR_THICK), doorFrameMaterial);
+      stileL2.position.set(DOOR_W - FRAME_W / 2.0, DOOR_Z_BOT + DOOR_H / 2.0, DOOR_THICK / 2.0);
+      stileL2.castShadow = true;
+      stileL2.receiveShadow = true;
+      doorLGroup.add(stileL2);
+
+      // 3. Top Rail
+      const railLW = DOOR_W - 2 * FRAME_W;
+      const railLT = new THREE.Mesh(new THREE.BoxGeometry(railLW, FRAME_W, DOOR_THICK), doorFrameMaterial);
+      railLT.position.set(DOOR_W / 2.0, DOOR_Z_BOT + DOOR_H - FRAME_W / 2.0, DOOR_THICK / 2.0);
+      railLT.castShadow = true;
+      railLT.receiveShadow = true;
+      doorLGroup.add(railLT);
+
+      // 4. Bottom Rail
+      const railLB = new THREE.Mesh(new THREE.BoxGeometry(railLW, FRAME_W, DOOR_THICK), doorFrameMaterial);
+      railLB.position.set(DOOR_W / 2.0, DOOR_Z_BOT + FRAME_W / 2.0, DOOR_THICK / 2.0);
+      railLB.castShadow = true;
+      railLB.receiveShadow = true;
+      doorLGroup.add(railLB);
+
+      // 5. Inset Reeded / Fluted Center Panel with 3D Shadow Line
+      const panelLW = railLW + 0.008;
+      const panelLH = DOOR_H - 2 * FRAME_W + 0.008;
+      const panelLThick = DOOR_THICK - INSET_DEPTH;
+      const panelL = new THREE.Mesh(new THREE.BoxGeometry(panelLW, panelLH, panelLThick), doorPanelMaterial);
+      panelL.position.set(DOOR_W / 2.0, DOOR_Z_BOT + DOOR_H / 2.0, panelLThick / 2.0);
+      panelL.castShadow = true;
+      panelL.receiveShadow = true;
+      doorLGroup.add(panelL);
+
+      // 6. Luxury Full-Height Vertical Architectural Pull Handle (Brushed Champagne Brass)
+      const HANDLE_H = Math.min(1.05, DOOR_H * 0.48); // ~1.05m tall luxury vertical architectural handle
+      const HANDLE_W = 0.018; // 18mm solid profile
+      const HANDLE_D = 0.036; // 36mm projection from door face
+      const HANDLE_Y = DOOR_Z_BOT + DOOR_H * 0.48; // Centered at ergonomic standing hand level
+      const HANDLE_INSET = 0.034; // 34mm inset from meeting edge
+
+      // Main vertical handle bar with bevel
+      const handleLBar = new THREE.Mesh(new THREE.BoxGeometry(HANDLE_W, HANDLE_H, 0.016), brassMaterial);
+      handleLBar.position.set(DOOR_W - HANDLE_INSET, HANDLE_Y, DOOR_THICK + HANDLE_D);
+      handleLBar.castShadow = true;
+      doorLGroup.add(handleLBar);
+
+      // Solid brass mounting standoffs with soft shadow cast
+      const standoffL1 = new THREE.Mesh(new THREE.BoxGeometry(HANDLE_W, 0.026, HANDLE_D), brassMaterial);
+      standoffL1.position.set(DOOR_W - HANDLE_INSET, HANDLE_Y + HANDLE_H / 2.0 - 0.024, DOOR_THICK + HANDLE_D / 2.0);
+      standoffL1.castShadow = true;
+      doorLGroup.add(standoffL1);
+
+      const standoffL2 = new THREE.Mesh(new THREE.BoxGeometry(HANDLE_W, 0.026, HANDLE_D), brassMaterial);
+      standoffL2.position.set(DOOR_W - HANDLE_INSET, HANDLE_Y - HANDLE_H / 2.0 + 0.024, DOOR_THICK + HANDLE_D / 2.0);
+      standoffL2.castShadow = true;
+      doorLGroup.add(standoffL2);
+
+
+      // =======================================================================
+      // RIGHT ARCHITECTURAL LUXURY DOOR
+      // =======================================================================
+      rightDoorPivot = new THREE.Group();
+      rightDoorPivot.position.set(W - T, 0, DOOR_Y);
+      doorsGroup.add(rightDoorPivot);
+
+      const doorRGroup = new THREE.Group();
+      rightDoorPivot.add(doorRGroup);
+
+      // 1. Right Outer Stile (Hinge side)
+      const stileR1 = new THREE.Mesh(new THREE.BoxGeometry(FRAME_W, DOOR_H, DOOR_THICK), doorFrameMaterial);
+      stileR1.position.set(-FRAME_W / 2.0, DOOR_Z_BOT + DOOR_H / 2.0, DOOR_THICK / 2.0);
+      stileR1.castShadow = true;
+      stileR1.receiveShadow = true;
+      doorRGroup.add(stileR1);
+
+      // 2. Left Outer Stile (Meeting side)
+      const stileR2 = new THREE.Mesh(new THREE.BoxGeometry(FRAME_W, DOOR_H, DOOR_THICK), doorFrameMaterial);
+      stileR2.position.set(-DOOR_W + FRAME_W / 2.0, DOOR_Z_BOT + DOOR_H / 2.0, DOOR_THICK / 2.0);
+      stileR2.castShadow = true;
+      stileR2.receiveShadow = true;
+      doorRGroup.add(stileR2);
+
+      // 3. Top Rail
+      const railRT = new THREE.Mesh(new THREE.BoxGeometry(railLW, FRAME_W, DOOR_THICK), doorFrameMaterial);
+      railRT.position.set(-DOOR_W / 2.0, DOOR_Z_BOT + DOOR_H - FRAME_W / 2.0, DOOR_THICK / 2.0);
+      railRT.castShadow = true;
+      railRT.receiveShadow = true;
+      doorRGroup.add(railRT);
+
+      // 4. Bottom Rail
+      const railRB = new THREE.Mesh(new THREE.BoxGeometry(railLW, FRAME_W, DOOR_THICK), doorFrameMaterial);
+      railRB.position.set(-DOOR_W / 2.0, DOOR_Z_BOT + FRAME_W / 2.0, DOOR_THICK / 2.0);
+      railRB.castShadow = true;
+      railRB.receiveShadow = true;
+      doorRGroup.add(railRB);
+
+      // 5. Inset Reeded / Fluted Center Panel
+      const panelR = new THREE.Mesh(new THREE.BoxGeometry(panelLW, panelLH, panelLThick), doorPanelMaterial);
+      panelR.position.set(-DOOR_W / 2.0, DOOR_Z_BOT + DOOR_H / 2.0, panelLThick / 2.0);
+      panelR.castShadow = true;
+      panelR.receiveShadow = true;
+      doorRGroup.add(panelR);
+
+      // 6. Right Vertical Architectural Pull Handle
+      const handleRBar = new THREE.Mesh(new THREE.BoxGeometry(HANDLE_W, HANDLE_H, 0.016), brassMaterial);
+      handleRBar.position.set(-DOOR_W + HANDLE_INSET, HANDLE_Y, DOOR_THICK + HANDLE_D);
+      handleRBar.castShadow = true;
+      doorRGroup.add(handleRBar);
+
+      const standoffR1 = new THREE.Mesh(new THREE.BoxGeometry(HANDLE_W, 0.026, HANDLE_D), brassMaterial);
+      standoffR1.position.set(-DOOR_W + HANDLE_INSET, HANDLE_Y + HANDLE_H / 2.0 - 0.024, DOOR_THICK + HANDLE_D / 2.0);
+      standoffR1.castShadow = true;
+      doorRGroup.add(standoffR1);
+
+      const standoffR2 = new THREE.Mesh(new THREE.BoxGeometry(HANDLE_W, 0.026, HANDLE_D), brassMaterial);
+      standoffR2.position.set(-DOOR_W + HANDLE_INSET, HANDLE_Y - HANDLE_H / 2.0 + 0.024, DOOR_THICK + HANDLE_D / 2.0);
+      standoffR2.castShadow = true;
+      doorRGroup.add(standoffR2);
+
+      isGatesOpen = false;
+      const _gText = document.getElementById('btn-gate-text'); if (_gText) _gText.innerText = "Open Designer Gates";
+      const headerDoorsLabel = document.getElementById('header-doors-label'); if (headerDoorsLabel) headerDoorsLabel.innerText = isGatesOpen ? 'Close Doors' : 'Open Doors';
+      document.getElementById('handle-prompt').style.display = 'flex';
+      document.getElementById('prompt-label').innerText = "Click to Open";
+    }
+
+    // =========================================================================
+    // 8. "CREATE WITH AI" - INTELLIGENT SMART WARDROBE SOLVER
+    // =========================================================================
+    function generateAIWardrobe(W, H, D) {
+      while(interiorGroup.children.length > 0) {
+        interiorGroup.remove(interiorGroup.children[0]);
+      }
+      placedCustomBoxes = [];
+      updatePlacedModulesUI();
+
+      buildCarcass(W, H, D);
+      buildDoors(W, H, D);
+
+      const usableW = W - 2 * T;
+      const loftHeight = 0.45; // ~18" Loft for luggage/blankets
+      const zLoftShelf = H - T - loftHeight;
+
+      // 1. Continuous Overhead Luggage & Blanket Loft Shelf
+      addBoxMesh("Loft_Shelf", T, 0.0, zLoftShelf, W - T, D, zLoftShelf + T, graniteMaterial);
+
+      // Number of loft dividers based on total width
+      const numLoftBays = W >= 2.4 ? 3 : 2;
+      for (let i = 1; i < numLoftBays; i++) {
+        const xDiv = T + (usableW / numLoftBays) * i;
+        addBoxMesh(`Loft_Div_${i}`, xDiv - T/2, 0.0, zLoftShelf + T, xDiv + T/2, D, H - T, graniteMaterial);
+      }
+
+      const zBaseTop = PLINTH_H + T;
+      const mainHeight = zLoftShelf - zBaseTop;
+
+      // 2. Multi-Bay Column Division
+      if (W >= 2.0) {
+        // 3-BAY ARCHITECTURE (Left Coat Bay, Center Organizer Tower, Right Shirt/Shelf Bay)
+        const leftBayW = usableW * 0.38;
+        const centerBayW = usableW * 0.24;
+        const rightBayW = usableW - leftBayW - centerBayW - 2 * T;
+
+        const xDiv1_min = T + leftBayW;
+        const xDiv1_max = xDiv1_min + T;
+        const xDiv2_min = xDiv1_max + centerBayW;
+        const xDiv2_max = xDiv2_min + T;
+
+        // Vertical Partition Dividers
+        addBoxMesh("Div_Left_Center", xDiv1_min, 0.0, zBaseTop, xDiv1_max, D, zLoftShelf, graniteMaterial);
+        addBoxMesh("Div_Center_Right", xDiv2_min, 0.0, zBaseTop, xDiv2_max, D, zLoftShelf, graniteMaterial);
+
+        // --- BAY 1 (LEFT): LONG COATS, BLAZERS & BOOT PLATFORM ---
+        // Solid brass rod near top of bay
+        addRodMesh("Rod_Coats", T + 0.015, xDiv1_min - 0.015, D / 2.0, zLoftShelf - 0.08);
+        // Bottom shoe/boot shelf
+        const zLeftShoe = zBaseTop + 0.35;
+        addBoxMesh("Left_Shoe_Shelf", T, 0.0, zLeftShoe, xDiv1_min, D, zLeftShoe + T, graniteMaterial);
+
+        // --- BAY 2 (CENTER): ORGANIZER TOWER (DRAWERS, SECURITY LOCKER & SMALL PIGEONHOLES) ---
+        // 1. Dedicated Twin Wooden Drawer Unit at bottom (Fluted Walnut fronts + brass handles)
+        const zDrawer1 = zBaseTop + 0.03;
+        const drawerH = 0.16;
+        addBoxMesh("Drawer_1_Face", xDiv1_max + 0.01, D - 0.025, zDrawer1, xDiv2_min - 0.01, D - 0.005, zDrawer1 + drawerH, drawerWoodMat);
+        addBoxMesh("Drawer_1_Handle", (xDiv1_max + xDiv2_min)/2 - 0.04, D - 0.005, zDrawer1 + drawerH/2 - 0.008, (xDiv1_max + xDiv2_min)/2 + 0.04, D + 0.01, zDrawer1 + drawerH/2 + 0.008, brassMaterial);
+
+        const zDrawer2 = zDrawer1 + drawerH + 0.015;
+        addBoxMesh("Drawer_2_Face", xDiv1_max + 0.01, D - 0.025, zDrawer2, xDiv2_min - 0.01, D - 0.005, zDrawer2 + drawerH, drawerWoodMat);
+        addBoxMesh("Drawer_2_Handle", (xDiv1_max + xDiv2_min)/2 - 0.04, D - 0.005, zDrawer2 + drawerH/2 - 0.008, (xDiv1_max + xDiv2_min)/2 + 0.04, D + 0.01, zDrawer2 + drawerH/2 + 0.008, brassMaterial);
+
+        const zDrawerCap = zDrawer2 + drawerH + 0.01;
+        addBoxMesh("Drawer_Cap_Slab", xDiv1_max, 0.0, zDrawerCap, xDiv2_min, D, zDrawerCap + T, graniteMaterial);
+
+        // 2. Private Security Locker / Safe Vault Box
+        const zLockerBot = zDrawerCap + T;
+        const lockerH = 0.38; // ~15"
+        addBoxMesh("Locker_Vault_Door", xDiv1_max + 0.01, D - 0.03, zLockerBot + 0.01, xDiv2_min - 0.01, D - 0.008, zLockerBot + lockerH - 0.01, lockerVaultMat);
+        // Brass security lock plate with keyhole
+        addBoxMesh("Locker_Lock_Plate", (xDiv1_max + xDiv2_min)/2 + 0.08, D - 0.008, zLockerBot + lockerH/2 - 0.025, (xDiv1_max + xDiv2_min)/2 + 0.12, D + 0.006, zLockerBot + lockerH/2 + 0.025, brassMaterial);
+        
+        const zLockerCap = zLockerBot + lockerH;
+        addBoxMesh("Locker_Cap_Slab", xDiv1_max, 0.0, zLockerCap, xDiv2_min, D, zLockerCap + T, graniteMaterial);
+
+        // 3. Small Accessories Pigeonholes (3 stacked organizer boxes for watches, perfumes, accessories)
+        const pigeRemainingH = zLoftShelf - (zLockerCap + T);
+        const pigeH = pigeRemainingH / 3.0;
+        addBoxMesh("Pige_Shelf_1", xDiv1_max, 0.0, zLockerCap + T + pigeH - T, xDiv2_min, D, zLockerCap + T + pigeH, graniteMaterial);
+        addBoxMesh("Pige_Shelf_2", xDiv1_max, 0.0, zLockerCap + T + 2*pigeH - T, xDiv2_min, D, zLockerCap + T + 2*pigeH, graniteMaterial);
+
+        // --- BAY 3 (RIGHT): SHIRTS, T-SHIRTS, FOLDED STACKS & SHOE CUBBIES ---
+        // Shirt hanging rod
+        addRodMesh("Rod_Shirts", xDiv2_max + 0.015, W - T - 0.015, D / 2.0, zLoftShelf - 0.08);
+
+        // Intermediate folded clothes shelf
+        const zRightFolded = zBaseTop + mainHeight * 0.48;
+        addBoxMesh("Right_Folded_Shelf", xDiv2_max, 0.0, zRightFolded, W - T, D, zRightFolded + T, graniteMaterial);
+
+        // Bottom dual shoe cubby
+        const zRightShoe = zBaseTop + 0.35;
+        addBoxMesh("Right_Shoe_Shelf", xDiv2_max, 0.0, zRightShoe, W - T, D, zRightShoe + T, graniteMaterial);
+        const xShoeDiv = (xDiv2_max + W - T) / 2.0;
+        addBoxMesh("Shoe_Cubby_Div", xShoeDiv - T/2, 0.0, zBaseTop, xShoeDiv + T/2, D, zRightShoe, graniteMaterial);
+
+      } else {
+        // 2-BAY ARCHITECTURE FOR COMPACT SPACES (< 6.5 FT)
+        const colW = (usableW - T) / 2.0;
+        const xDiv_min = T + colW;
+        const xDiv_max = xDiv_min + T;
+
+        addBoxMesh("Div_Main_Center", xDiv_min, 0.0, zBaseTop, xDiv_max, D, zLoftShelf, graniteMaterial);
+
+        // Left Bay: Coats + Twin Drawers at bottom
+        addRodMesh("Rod_Left_Coats", T + 0.015, xDiv_min - 0.015, D / 2.0, zLoftShelf - 0.08);
+        const zDr1 = zBaseTop + 0.03;
+        addBoxMesh("Dr1_Face", T + 0.01, D - 0.025, zDr1, xDiv_min - 0.01, D - 0.005, zDr1 + 0.16, drawerWoodMat);
+        addBoxMesh("Dr2_Face", T + 0.01, D - 0.025, zDr1 + 0.18, xDiv_min - 0.01, D - 0.005, zDr1 + 0.34, drawerWoodMat);
+        addBoxMesh("Dr_Cap", T, 0.0, zDr1 + 0.36, xDiv_min, D, zDr1 + 0.36 + T, graniteMaterial);
+
+        // Right Bay: Shirts + Security Locker + Shoe Cubby
+        addRodMesh("Rod_Right_Shirts", xDiv_max + 0.015, W - T - 0.015, D / 2.0, zLoftShelf - 0.08);
+        const zLock = zBaseTop + 0.36 + T;
+        addBoxMesh("Locker_Door_2B", xDiv_max + 0.01, D - 0.03, zLock, W - T - 0.01, D - 0.008, zLock + 0.35, lockerVaultMat);
+        addBoxMesh("Locker_Cap_2B", xDiv_max, 0.0, zLock + 0.35, W - T, D, zLock + 0.35 + T, graniteMaterial);
+        addBoxMesh("Right_Shoe_2B", xDiv_max, 0.0, zBaseTop + 0.36, W - T, D, zBaseTop + 0.36 + T, graniteMaterial);
+      }
+
+      showToast("✨ AI Smart Wardrobe Configured: Fits Coats, Shirts, Drawers, Security Locker, Small Items, Big Lofts & Shoes!");
+      updateSpecsUI(W, H, D);
+      frameCameraToFit(W, H);
+    }
+
+    // =========================================================================
+    // 9. MANUAL MODULAR BUILDER (BOX BY BOX ON THE LEFT)
+    // =========================================================================
+    function startEmptyCarcass(W, H, D) {
+      while(interiorGroup.children.length > 0) {
+        interiorGroup.remove(interiorGroup.children[0]);
+      }
+      placedCustomBoxes = [];
+      updatePlacedModulesUI();
+
+      buildCarcass(W, H, D);
+      buildDoors(W, H, D);
+
+      // Open left drawer to add boxes
+      document.getElementById('box-library-drawer').classList.add('open');
+      showToast("📦 Structure ready! Select modular boxes from the left library to build your almirah.");
+      updateSpecsUI(W, H, D);
+      frameCameraToFit(W, H);
+    }
+
+        // =========================================================================
+    // 9. ADVANCED INTERACTIVE PARTITIONING, SLIDE, RESIZE & DRAG-DROP ENGINE
+    // =========================================================================
+    let selectedItem = null;
+    let draggedItemType = null;
+    let isDraggingItem = false;
+    let dragStartPos = { x: 0, z: 0 };
+    let dragPointerStart = { x: 0, y: 0 };
+    let selectionBoxMesh = null;
+    let raycaster = new THREE.Raycaster();
+    let mouse = new THREE.Vector2();
+
+    // Visual Selection Highlight Bounding Box
+    function updateSelectionHelper() {
+      if (selectionBoxMesh) {
+        scene.remove(selectionBoxMesh);
+        selectionBoxMesh.geometry.dispose();
+        selectionBoxMesh = null;
+      }
+      if (!selectedItem || !selectedItem.meshes || selectedItem.meshes.length === 0) return;
+
+      const bbox = new THREE.Box3();
+      selectedItem.meshes.forEach(m => bbox.expandByObject(m));
+      bbox.expandByScalar(0.008);
+
+      const size = new THREE.Vector3();
+      bbox.getSize(size);
+      const center = new THREE.Vector3();
+      bbox.getCenter(center);
+
+      const boxGeo = new THREE.BoxGeometry(size.x, size.y, size.z);
+      const edges = new THREE.EdgesGeometry(boxGeo);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0xd4af37,
+        linewidth: 3,
+        depthTest: false,
+        transparent: true,
+        opacity: 0.95
+      });
+      selectionBoxMesh = new THREE.LineSegments(edges, lineMat);
+      selectionBoxMesh.position.copy(center);
+      selectionBoxMesh.renderOrder = 999;
+      scene.add(selectionBoxMesh);
+    }
+
+    // HTML5 Drag-and-Drop Handlers from Left Sidebar
+    function handleDragStart(event, type) {
+      draggedItemType = type;
+      if (event.dataTransfer) {
+        event.dataTransfer.setData('text/plain', type);
+        event.dataTransfer.effectAllowed = 'copy';
+      }
+    }
+
+    function handleCanvasDragOver(event) {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+      const overlay = document.getElementById('drop-hint-overlay');
+      if (overlay) overlay.classList.add('active');
+    }
+
+    function handleCanvasDragLeave(event) {
+      const overlay = document.getElementById('drop-hint-overlay');
+      if (overlay) overlay.classList.remove('active');
+    }
+
+    function handleCanvasDrop(event) {
+      event.preventDefault();
+      const overlay = document.getElementById('drop-hint-overlay');
+      if (overlay) overlay.classList.remove('active');
+
+      const type = (event.dataTransfer && event.dataTransfer.getData('text/plain')) || draggedItemType;
+      if (!type) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      const mouseX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const mouseY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(new THREE.Vector2(mouseX, mouseY), camera);
+      const planeZ = currentDimensions.depth * 0.9;
+      const dropPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -planeZ);
+      const hitPoint = new THREE.Vector3();
+
+      let targetX = currentDimensions.width / 2.0;
+      let targetZ = (currentDimensions.height + PLINTH_H + T) / 2.0;
+
+      if (raycaster.ray.intersectPlane(dropPlane, hitPoint)) {
+        targetX = hitPoint.x;
+        targetZ = hitPoint.y; // In our scene, Three.js Y is height Z
+      }
+
+      addCustomModule(type, { x: targetX, z: targetZ });
+    }
+
+    // Quick Add Partitions from Bottom Bar
+    function quickAddPartition(orientation) {
+      if (isGatesOpen === false && typeof toggleGates === 'function') {
+        toggleGates();
+      }
+      const type = orientation === 'vertical' ? 'vertical_partition' : 'horizontal_partition';
+      addCustomModule(type);
+    }
+
+    // Core Modular & Partition Generator
+    function addCustomModule(type, customParams = {}) {
+      if (isGatesOpen === false && typeof toggleGates === 'function') {
+        toggleGates();
+      }
+
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const D = currentDimensions.depth;
+      const usableW = W - 2 * T;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+
+      const itemId = 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      let name = "Custom Module";
+      let icon = "📦";
+      let defaultW = usableW / 3.0;
+      let defaultH = 1.0;
+      let defaultX = T + defaultW * (placedCustomBoxes.length % 3);
+      let defaultZ = zBaseTop;
+
+      if (type === 'vertical_partition') {
+        name = "1\" Vertical Divider Slab";
+        icon = "📐";
+        defaultW = T;
+        defaultH = zMaxTop - zBaseTop;
+        defaultX = customParams.x !== undefined ? customParams.x : (T + (usableW / 3.0));
+        defaultZ = zBaseTop;
+      } else if (type === 'horizontal_partition') {
+        name = "1\" Horizontal Shelf Slab";
+        icon = "📏";
+        defaultW = customParams.w !== undefined ? customParams.w : usableW;
+        defaultH = T;
+        defaultX = T;
+        defaultZ = customParams.z !== undefined ? customParams.z : (zBaseTop + (zMaxTop - zBaseTop) * 0.5);
+      } else if (type === 'coat_bay') {
+        name = "Long Coat & Blazer Bay";
+        icon = "🧥";
+        defaultW = usableW * 0.38;
+        defaultH = Math.min(1.45, zMaxTop - zBaseTop - 0.2);
+        defaultX = customParams.x !== undefined ? customParams.x : T;
+        defaultZ = zBaseTop + 0.35;
+      } else if (type === 'shirt_bay') {
+        name = "Shirt & Jacket Bay";
+        icon = "👔";
+        defaultW = usableW * 0.35;
+        defaultH = Math.min(1.15, zMaxTop - zBaseTop - 0.2);
+        defaultX = customParams.x !== undefined ? customParams.x : (W - T - defaultW);
+        defaultZ = zBaseTop + 0.35;
+      } else if (type === 'drawer_unit') {
+        name = "Twin Wooden Drawer Unit";
+        icon = "🗄️";
+        defaultW = usableW * 0.26;
+        defaultH = 0.38;
+        defaultX = customParams.x !== undefined ? customParams.x : (W / 2.0 - defaultW / 2.0);
+        defaultZ = zBaseTop;
+      } else if (type === 'locker_vault') {
+        name = "Security Locker / Safe Vault";
+        icon = "🔒";
+        defaultW = usableW * 0.26;
+        defaultH = 0.42;
+        defaultX = customParams.x !== undefined ? customParams.x : (W / 2.0 - defaultW / 2.0);
+        defaultZ = zBaseTop + 0.42;
+      } else if (type === 'pigeonhole_stack') {
+        name = "Accessories Pigeonholes";
+        icon = "📦";
+        defaultW = usableW * 0.26;
+        defaultH = 0.82;
+        defaultX = customParams.x !== undefined ? customParams.x : (W / 2.0 - defaultW / 2.0);
+        defaultZ = zBaseTop + 0.88;
+      } else if (type === 'folded_shelf') {
+        name = "Folded Clothes Shelf";
+        icon = "👕";
+        defaultW = usableW * 0.35;
+        defaultH = T;
+        defaultX = customParams.x !== undefined ? customParams.x : (W - T - defaultW);
+        defaultZ = zBaseTop + (zMaxTop - zBaseTop) * 0.45;
+      } else if (type === 'shoe_cubby') {
+        name = "Dual Shoe & Boot Cubby";
+        icon = "👟";
+        defaultW = usableW * 0.35;
+        defaultH = 0.35;
+        defaultX = customParams.x !== undefined ? customParams.x : (W - T - defaultW);
+        defaultZ = zBaseTop;
+      } else if (type === 'loft_shelf') {
+        name = "Big Luggage Loft Shelf";
+        icon = "🧳";
+        defaultW = usableW;
+        defaultH = T;
+        defaultX = T;
+        defaultZ = H - T - 0.45;
+      }
+
+      // Clamping within almirah boundaries
+      const itemX = Math.max(T, Math.min(W - T - defaultW, customParams.x !== undefined ? customParams.x : defaultX));
+      const itemZ = Math.max(zBaseTop, Math.min(zMaxTop - defaultH, customParams.z !== undefined ? customParams.z : defaultZ));
+
+      const item = {
+        id: itemId,
+        type: type,
+        name: name,
+        icon: icon,
+        x: itemX,
+        z: itemZ,
+        w: defaultW,
+        h: defaultH,
+        meshes: []
+      };
+
+      placedCustomBoxes.push(item);
+      renderCustomItem(item);
+      // Close drawer if open so canvas and inspector dock are completely unobstructed
+      const drawer = document.getElementById('box-library-drawer');
+      if (drawer) drawer.classList.remove('open');
+      selectCustomItem(item);
+      updatePlacedModulesUI();
+      showToast(`Added: ${item.name} (Draggable & Resizable)`);
+    }
+
+    // Rebuild 3D Meshes for a specific Item based on (x, z, w, h)
+    function renderCustomItem(item) {
+      if (item.meshes && item.meshes.length > 0) {
+        item.meshes.forEach(m => interiorGroup.remove(m));
+      }
+      item.meshes = [];
+
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const D = currentDimensions.depth;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+
+      // Clamp parameters safely
+      item.x = Math.max(T, Math.min(W - T - item.w, item.x));
+      item.z = Math.max(zBaseTop, Math.min(zMaxTop - item.h, item.z));
+
+      const x1 = item.x;
+      const x2 = item.x + item.w;
+      const z1 = item.z;
+      const z2 = item.z + item.h;
+
+      if (item.type === 'vertical_partition') {
+        // Vertical 1" Granite Partition (slides along X, resizes along Z)
+        const slab = addBoxMesh(item.id + '_vslab', x1, 0.0, z1, x1 + T, D, z2, graniteMaterial);
+        item.meshes.push(slab);
+      } else if (item.type === 'horizontal_partition' || item.type === 'folded_shelf' || item.type === 'loft_shelf') {
+        // Horizontal 1" Granite Shelf (slides along Z, resizes along X)
+        const shelf = addBoxMesh(item.id + '_hslab', x1, 0.0, z1, x2, D, z1 + T, graniteMaterial);
+        item.meshes.push(shelf);
+      } else if (item.type === 'coat_bay') {
+        // Brass hanging rod at top
+        const rod = addRodMesh(item.id + '_rod', x1 + 0.02, x2 - 0.02, D / 2.0, z2 - 0.08);
+        const baseSh = addBoxMesh(item.id + '_base', x1, 0.0, z1, x2, D, z1 + T, graniteMaterial);
+        item.meshes.push(rod, baseSh);
+      } else if (item.type === 'shirt_bay') {
+        const rod = addRodMesh(item.id + '_rod', x1 + 0.02, x2 - 0.02, D / 2.0, z2 - 0.08);
+        const midSh = addBoxMesh(item.id + '_mid', x1, 0.0, z1 + item.h * 0.45, x2, D, z1 + item.h * 0.45 + T, graniteMaterial);
+        const baseSh = addBoxMesh(item.id + '_base', x1, 0.0, z1, x2, D, z1 + T, graniteMaterial);
+        item.meshes.push(rod, midSh, baseSh);
+      } else if (item.type === 'drawer_unit') {
+        const dH = (item.h - T - 0.02) / 2.0;
+        const d1 = addBoxMesh(item.id + '_d1', x1 + 0.015, D - 0.025, z1 + 0.01, x2 - 0.015, D - 0.005, z1 + 0.01 + dH, drawerWoodMat);
+        const h1 = addBoxMesh(item.id + '_h1', (x1 + x2)/2 - 0.04, D - 0.005, z1 + 0.01 + dH/2 - 0.008, (x1 + x2)/2 + 0.04, D + 0.01, z1 + 0.01 + dH/2 + 0.008, brassMaterial);
+        const d2 = addBoxMesh(item.id + '_d2', x1 + 0.015, D - 0.025, z1 + 0.02 + dH, x2 - 0.015, D - 0.005, z1 + 0.02 + 2*dH, drawerWoodMat);
+        const h2 = addBoxMesh(item.id + '_h2', (x1 + x2)/2 - 0.04, D - 0.005, z1 + 0.02 + 1.5*dH - 0.008, (x1 + x2)/2 + 0.04, D + 0.01, z1 + 0.02 + 1.5*dH + 0.008, brassMaterial);
+        const cap = addBoxMesh(item.id + '_cap', x1, 0.0, z2 - T, x2, D, z2, graniteMaterial);
+        item.meshes.push(d1, h1, d2, h2, cap);
+      } else if (item.type === 'locker_vault') {
+        const door = addBoxMesh(item.id + '_door', x1 + 0.015, D - 0.03, z1 + 0.01, x2 - 0.015, D - 0.008, z2 - T - 0.01, lockerVaultMat);
+        const lock = addBoxMesh(item.id + '_lock', (x1 + x2)/2 + 0.06, D - 0.008, (z1 + z2)/2 - 0.025, (x1 + x2)/2 + 0.10, D + 0.006, (z1 + z2)/2 + 0.025, brassMaterial);
+        const cap = addBoxMesh(item.id + '_cap', x1, 0.0, z2 - T, x2, D, z2, graniteMaterial);
+        item.meshes.push(door, lock, cap);
+      } else if (item.type === 'pigeonhole_stack') {
+        const stepH = (item.h - T) / 3.0;
+        const s1 = addBoxMesh(item.id + '_p1', x1, 0.0, z1 + stepH - T, x2, D, z1 + stepH, graniteMaterial);
+        const s2 = addBoxMesh(item.id + '_p2', x1, 0.0, z1 + 2*stepH - T, x2, D, z1 + 2*stepH, graniteMaterial);
+        const s3 = addBoxMesh(item.id + '_p3', x1, 0.0, z2 - T, x2, D, z2, graniteMaterial);
+        item.meshes.push(s1, s2, s3);
+      } else if (item.type === 'shoe_cubby') {
+        const shelf = addBoxMesh(item.id + '_sh', x1, 0.0, z2 - T, x2, D, z2, graniteMaterial);
+        const div = addBoxMesh(item.id + '_div', (x1 + x2)/2 - T/2, 0.0, z1, (x1 + x2)/2 + T/2, D, z2 - T, graniteMaterial);
+        item.meshes.push(shelf, div);
+      }
+
+      // Attach item reference on all child meshes for instant raycast picking
+      item.meshes.forEach(m => {
+        m.userData = { item: item };
+      });
+
+      if (selectedItem === item) {
+        updateSelectionHelper();
+        updateDockValues();
+      }
+    }
+
+    // Select Item and Show Dock
+    function selectCustomItem(item) {
+      selectedItem = item;
+      const dock = document.getElementById('inspector-dock');
+      if (!dock || !item) return;
+
+      dock.classList.add('visible');
+      document.getElementById('dock-item-icon').innerText = item.icon || "📦";
+      document.getElementById('dock-item-name').innerText = item.name;
+
+      // Show/hide dimension sliders depending on whether it's a fixed thickness slab or resizable slot
+      const wGroup = document.getElementById('dock-group-width');
+      const hGroup = document.getElementById('dock-group-height');
+      if (item.type === 'vertical_partition') {
+        wGroup.style.display = 'none'; // thickness is fixed 1" granite
+        hGroup.style.display = 'flex';
+      } else if (item.type === 'horizontal_partition' || item.type === 'folded_shelf' || item.type === 'loft_shelf') {
+        wGroup.style.display = 'flex';
+        hGroup.style.display = 'none'; // thickness is fixed 1" granite
+      } else {
+        wGroup.style.display = 'flex';
+        hGroup.style.display = 'flex';
+      }
+
+      buildDockPresets(item);
+      updateDockValues();
+      updateSelectionHelper();
+    }
+
+    // Deselect Item and Hide Dock
+    function deselectCustomItem() {
+      selectedItem = null;
+      const dock = document.getElementById('inspector-dock');
+      if (dock) dock.classList.remove('visible');
+      if (selectionBoxMesh) {
+        scene.remove(selectionBoxMesh);
+        selectionBoxMesh.geometry.dispose();
+        selectionBoxMesh = null;
+      }
+    }
+
+    // Delete Selected Item
+    function deleteSelectedItem() {
+      if (!selectedItem) return;
+      const idx = placedCustomBoxes.indexOf(selectedItem);
+      if (idx !== -1) {
+        if (selectedItem.meshes) {
+          selectedItem.meshes.forEach(m => interiorGroup.remove(m));
+        }
+        placedCustomBoxes.splice(idx, 1);
+        showToast(`Deleted: ${selectedItem.name}`);
+        deselectCustomItem();
+        updatePlacedModulesUI();
+      }
+    }
+
+    // Duplicate Selected Item
+    function duplicateSelectedItem() {
+      if (!selectedItem) return;
+      const W = currentDimensions.width;
+      const offset = 0.15; // 6 inches offset
+      const newX = Math.min(W - 2 * T - selectedItem.w, selectedItem.x + offset);
+      addCustomModule(selectedItem.type, {
+        x: newX,
+        z: selectedItem.z,
+        w: selectedItem.w,
+        h: selectedItem.h
+      });
+      showToast(`Duplicated: ${selectedItem.name}`);
+    }
+
+    // Update Live Sliders and Feet & Inches Badges in Dock
+    function updateDockValues() {
+      if (!selectedItem) return;
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+
+      const wInfo = mToFtIn(selectedItem.w);
+      const hInfo = mToFtIn(selectedItem.h);
+      const xInfo = mToFtIn(selectedItem.x);
+      const zInfo = mToFtIn(selectedItem.z - PLINTH_H);
+
+      document.getElementById('dock-dim-badge').innerText = `Width: ${wInfo.text} | Height: ${hInfo.text} | Pos: X ${xInfo.text}, Z ${zInfo.text}`;
+
+      document.getElementById('dock-val-x').innerText = xInfo.text;
+      document.getElementById('dock-val-z').innerText = zInfo.text;
+      document.getElementById('dock-val-w').innerText = wInfo.text;
+      document.getElementById('dock-val-h').innerText = hInfo.text;
+
+      // Range values (0 to 1000)
+      const maxRangeX = Math.max(0.01, W - 2*T - selectedItem.w);
+      const progressX = Math.max(0, Math.min(1, (selectedItem.x - T) / maxRangeX));
+      document.getElementById('dock-slider-x').value = Math.round(progressX * 1000);
+
+      const maxRangeZ = Math.max(0.01, zMaxTop - zBaseTop - selectedItem.h);
+      const progressZ = Math.max(0, Math.min(1, (selectedItem.z - zBaseTop) / maxRangeZ));
+      document.getElementById('dock-slider-z').value = Math.round(progressZ * 1000);
+
+      const maxRangeW = Math.max(0.01, W - 2*T - 0.20);
+      const progressW = Math.max(0, Math.min(1, (selectedItem.w - 0.20) / maxRangeW));
+      document.getElementById('dock-slider-w').value = Math.round(progressW * 1000);
+
+      const maxRangeH = Math.max(0.01, (zMaxTop - zBaseTop) - 0.15);
+      const progressH = Math.max(0, Math.min(1, (selectedItem.h - 0.15) / maxRangeH));
+      document.getElementById('dock-slider-h').value = Math.round(progressH * 1000);
+
+      updateSelectionHelper();
+    }
+
+    // Slider Drag Handler
+    function onDockSliderInput(prop, rawVal) {
+      if (!selectedItem) return;
+      const ratio = Number(rawVal) / 1000.0;
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+
+      if (prop === 'x') {
+        const maxRangeX = Math.max(0.01, W - 2*T - selectedItem.w);
+        selectedItem.x = T + ratio * maxRangeX;
+      } else if (prop === 'z') {
+        const maxRangeZ = Math.max(0.01, zMaxTop - zBaseTop - selectedItem.h);
+        selectedItem.z = zBaseTop + ratio * maxRangeZ;
+      } else if (prop === 'w') {
+        const maxRangeW = Math.max(0.01, W - 2*T - 0.20);
+        selectedItem.w = 0.20 + ratio * maxRangeW;
+        if (selectedItem.x + selectedItem.w > W - T) {
+          selectedItem.x = W - T - selectedItem.w;
+        }
+      } else if (prop === 'h') {
+        const maxRangeH = Math.max(0.01, (zMaxTop - zBaseTop) - 0.15);
+        selectedItem.h = 0.15 + ratio * maxRangeH;
+        if (selectedItem.z + selectedItem.h > zMaxTop) {
+          selectedItem.z = zMaxTop - selectedItem.h;
+        }
+      }
+
+      renderCustomItem(selectedItem);
+    }
+
+    // Step +/- 1" Handler
+    function stepItemPos(axis, delta) {
+      if (!selectedItem) return;
+      if (axis === 'x') selectedItem.x += delta;
+      if (axis === 'z') selectedItem.z += delta;
+      renderCustomItem(selectedItem);
+    }
+
+    function stepItemDim(dim, delta) {
+      if (!selectedItem) return;
+      if (dim === 'w') selectedItem.w = Math.max(0.15, selectedItem.w + delta);
+      if (dim === 'h') selectedItem.h = Math.max(0.15, selectedItem.h + delta);
+      renderCustomItem(selectedItem);
+    }
+
+    // Build Contextual Quick Presets in Dock
+    function buildDockPresets(item) {
+      const container = document.getElementById('dock-presets-container');
+      if (!container) return;
+
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const usableW = W - 2 * T;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+
+      let html = '<span style="font-size: 11px; color: #a49487; margin-right: 4px;">⚡ Presets:</span>';
+
+      if (item.type === 'vertical_partition') {
+        html += `
+          <button class="dock-preset-btn" onclick="applyPresetVertical('full')">Full Height (${mToFtIn(zMaxTop - zBaseTop).text})</button>
+          <button class="dock-preset-btn" onclick="applyPresetVertical('bottom_deck')">Bottom Deck (3' 0" Deck)</button>
+          <button class="dock-preset-btn" onclick="applyPresetVertical('bottom_tall')">Tall Deck (4' 6" Deck)</button>
+          <button class="dock-preset-btn" onclick="applyPresetVertical('loft')">Loft Divider (1' 6")</button>
+          <button class="dock-preset-btn" onclick="applyPresetSlide('left')">◀ Left 1/3</button>
+          <button class="dock-preset-btn" onclick="applyPresetSlide('center')">Center</button>
+          <button class="dock-preset-btn" onclick="applyPresetSlide('right')">Right 2/3 ▶</button>
+        `;
+      } else if (item.type === 'horizontal_partition' || item.type === 'folded_shelf' || item.type === 'loft_shelf') {
+        html += `
+          <button class="dock-preset-btn" onclick="applyPresetHorizontal('full')">Full Width (${mToFtIn(usableW).text})</button>
+          <button class="dock-preset-btn" onclick="applyPresetHorizontal('left_bay')">Left Bay Span</button>
+          <button class="dock-preset-btn" onclick="applyPresetHorizontal('center_bay')">Center Bay Span</button>
+          <button class="dock-preset-btn" onclick="applyPresetHorizontal('right_bay')">Right Bay Span</button>
+          <button class="dock-preset-btn" onclick="applyPresetElev('bottom')">Shoe Level (1' 2")</button>
+          <button class="dock-preset-btn" onclick="applyPresetElev('mid')">Mid Level (3' 6")</button>
+          <button class="dock-preset-btn" onclick="applyPresetElev('loft')">Loft Level (${mToFtIn(H - T - 0.45).text})</button>
+        `;
+      } else {
+        html += `
+          <button class="dock-preset-btn" onclick="applyPresetSlot('fit_bay')">Fit Bay Width</button>
+          <button class="dock-preset-btn" onclick="applyPresetSlot('wide')">Wide Bay (3' 0")</button>
+          <button class="dock-preset-btn" onclick="applyPresetSlot('compact')">Compact (2' 0")</button>
+          <button class="dock-preset-btn" onclick="applyPresetSlide('left')">Move Left</button>
+          <button class="dock-preset-btn" onclick="applyPresetSlide('center')">Move Center</button>
+          <button class="dock-preset-btn" onclick="applyPresetSlide('right')">Move Right</button>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Preset helper functions
+    function applyPresetVertical(mode) {
+      if (!selectedItem) return;
+      const H = currentDimensions.height;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+
+      if (mode === 'full') {
+        selectedItem.z = zBaseTop;
+        selectedItem.h = zMaxTop - zBaseTop;
+      } else if (mode === 'bottom_deck') {
+        selectedItem.z = zBaseTop;
+        selectedItem.h = 0.9144; // 3 ft long deck at bottom
+      } else if (mode === 'bottom_tall') {
+        selectedItem.z = zBaseTop;
+        selectedItem.h = 1.3716; // 4' 6" tall deck
+      } else if (mode === 'loft') {
+        selectedItem.h = 0.4572; // 1' 6"
+        selectedItem.z = zMaxTop - selectedItem.h;
+      }
+      renderCustomItem(selectedItem);
+      showToast(`Partition resized: ${mToFtIn(selectedItem.h).text}`);
+    }
+
+    function applyPresetHorizontal(mode) {
+      if (!selectedItem) return;
+      const W = currentDimensions.width;
+      const usableW = W - 2 * T;
+
+      if (mode === 'full') {
+        selectedItem.x = T;
+        selectedItem.w = usableW;
+      } else if (mode === 'left_bay') {
+        selectedItem.x = T;
+        selectedItem.w = usableW * 0.38;
+      } else if (mode === 'center_bay') {
+        selectedItem.x = T + usableW * 0.38 + T;
+        selectedItem.w = usableW * 0.24;
+      } else if (mode === 'right_bay') {
+        selectedItem.w = usableW * 0.35;
+        selectedItem.x = W - T - selectedItem.w;
+      }
+      renderCustomItem(selectedItem);
+      showToast(`Shelf resized: ${mToFtIn(selectedItem.w).text}`);
+    }
+
+    function applyPresetElev(mode) {
+      if (!selectedItem) return;
+      const H = currentDimensions.height;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+
+      if (mode === 'bottom') selectedItem.z = zBaseTop + 0.35;
+      if (mode === 'mid') selectedItem.z = zBaseTop + (zMaxTop - zBaseTop) * 0.45;
+      if (mode === 'loft') selectedItem.z = zMaxTop - 0.45;
+      renderCustomItem(selectedItem);
+    }
+
+    function applyPresetSlide(mode) {
+      if (!selectedItem) return;
+      const W = currentDimensions.width;
+      const usableW = W - 2 * T;
+
+      if (mode === 'left') selectedItem.x = T + 0.05;
+      if (mode === 'center') selectedItem.x = W / 2.0 - selectedItem.w / 2.0;
+      if (mode === 'right') selectedItem.x = W - T - selectedItem.w - 0.05;
+      renderCustomItem(selectedItem);
+    }
+
+    function applyPresetSlot(mode) {
+      if (!selectedItem) return;
+      const W = currentDimensions.width;
+      const usableW = W - 2 * T;
+
+      if (mode === 'fit_bay') selectedItem.w = usableW / 3.0 - 0.02;
+      if (mode === 'wide') selectedItem.w = 0.9144; // 3 ft
+      if (mode === 'compact') selectedItem.w = 0.6096; // 2 ft
+      renderCustomItem(selectedItem);
+    }
+
+    // Direct 3D Raycast Picking and Pointer Dragging on Canvas
+    window.addEventListener('pointerdown', (event) => {
+      // Ignore if clicking UI elements
+      if (event.target.closest('#inspector-dock') || 
+          event.target.closest('#box-library-drawer') || 
+          event.target.closest('.bottom-bar') || 
+          event.target.closest('header') ||
+          event.target.closest('#modal-overlay')) {
+        return;
+      }
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) {
+        return;
+      }
+
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(mouse, camera);
+      const intersects = raycaster.intersectObjects(interiorGroup.children, true);
+
+      let foundItem = null;
+      for (let hit of intersects) {
+        let obj = hit.object;
+        while (obj && obj !== interiorGroup) {
+          if (obj.userData && obj.userData.item) {
+            foundItem = obj.userData.item;
+            break;
+          }
+          obj = obj.parent;
+        }
+        if (foundItem) break;
+      }
+
+      if (foundItem) {
+        selectCustomItem(foundItem);
+        isDraggingItem = true;
+        controls.enabled = false; // Temporarily pause OrbitControls while dragging the item
+
+        // Store drag start offset
+        const planeZ = currentDimensions.depth * 0.9;
+        const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -planeZ);
+        const hitPt = new THREE.Vector3();
+        if (raycaster.ray.intersectPlane(dragPlane, hitPt)) {
+          dragPointerStart.x = hitPt.x;
+          dragPointerStart.y = hitPt.y;
+          dragStartPos.x = foundItem.x;
+          dragStartPos.z = foundItem.z;
+        }
+      }
+    });
+
+    window.addEventListener('pointermove', (event) => {
+      if (!isDraggingItem || !selectedItem) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(mouse, camera);
+      const planeZ = currentDimensions.depth * 0.9;
+      const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -planeZ);
+      const hitPt = new THREE.Vector3();
+
+      if (raycaster.ray.intersectPlane(dragPlane, hitPt)) {
+        const deltaX = hitPt.x - dragPointerStart.x;
+        const deltaZ = hitPt.y - dragPointerStart.y;
+
+        const W = currentDimensions.width;
+        const H = currentDimensions.height;
+        const zBaseTop = PLINTH_H + T;
+        const zMaxTop = H - T;
+
+        selectedItem.x = Math.max(T, Math.min(W - T - selectedItem.w, dragStartPos.x + deltaX));
+        selectedItem.z = Math.max(zBaseTop, Math.min(zMaxTop - selectedItem.h, dragStartPos.z + deltaZ));
+
+        renderCustomItem(selectedItem);
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (isDraggingItem) {
+        isDraggingItem = false;
+        controls.enabled = true; // Re-enable OrbitControls
+        if (selectedItem) {
+          updateDockValues();
+          showToast(`Relocated: ${selectedItem.name}`);
+        }
+      }
+    });
+
+    // Remove single placed module from drawer list
+    function removePlacedModule(index) {
+      if (placedCustomBoxes[index]) {
+        const item = placedCustomBoxes[index];
+        if (item.meshes) {
+          item.meshes.forEach(m => interiorGroup.remove(m));
+        }
+        if (selectedItem === item) deselectCustomItem();
+        placedCustomBoxes.splice(index, 1);
+        updatePlacedModulesUI();
+        showToast("Module removed.");
+      }
+    }
+
+    // Update Drawer Modules Count and List
+    function updatePlacedModulesUI() {
+      const countElem = document.getElementById('module-count');
+      const listElem = document.getElementById('active-modules-list');
+      if (countElem) countElem.innerText = placedCustomBoxes.length;
+      if (!listElem) return;
+
+      if (placedCustomBoxes.length === 0) {
+        listElem.innerHTML = '<span style="color: #a49487; font-style: italic;">No custom modules added yet. Click \\"+ Add\\" or drag any item above into the almirah.</span>';
+        return;
+      }
+
+      let html = '';
+      placedCustomBoxes.forEach((item, idx) => {
+        const isSel = item === selectedItem;
+        html += `
+          <div onclick="selectCustomItem(placedCustomBoxes[${idx}])" style="display: flex; justify-content: space-between; align-items: center; background: ${isSel ? 'rgba(212, 175, 55, 0.25)' : 'rgba(255,255,255,0.05)'}; border: 1px solid ${isSel ? '#d4af37' : 'transparent'}; padding: 7px 10px; border-radius: 8px; margin-bottom: 6px; cursor: pointer;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span>${item.icon || '📦'}</span>
+              <div>
+                <div style="font-size: 12px; font-weight: 600; color: #ede5dc;">${item.name}</div>
+                <div style="font-size: 10px; color: #d4af37; font-family: monospace;">${mToFtIn(item.w).text} × ${mToFtIn(item.h).text}</div>
+              </div>
+            </div>
+            <button onclick="event.stopPropagation(); removePlacedModule(${idx})" style="background: none; border: none; color: #eb5757; cursor: pointer; font-size: 15px; padding: 4px;">✕</button>
+          </div>
+        `;
+      });
+      listElem.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 10. FEET & INCHES CONVERTERS & CAMERA AUTO-FRAMING
+    // =========================================================================
+    function ftInToM(ft, inch) {
+      return (Number(ft) * 12 + Number(inch)) * 0.0254;
+    }
+
+    function mToFtIn(meters) {
+      const totalInches = Math.round(meters / 0.0254);
+      const ft = Math.floor(totalInches / 12);
+      const inch = totalInches % 12;
+      return { ft, inch, totalInches, text: `${ft}' ${inch}" (${totalInches}")` };
+    }
+
+    function updateSpecsUI(W, H, D) {
+      const wInfo = mToFtIn(W);
+      const hInfo = mToFtIn(H);
+      const dInfo = mToFtIn(D);
+
+      const hw = document.getElementById('header-w'); if (hw) hw.innerText = wInfo.text;
+      const hh = document.getElementById('header-h'); if (hh) hh.innerText = hInfo.text;
+      const hd = document.getElementById('header-d'); if (hd) hd.innerText = dInfo.text;
+      const sumElem = document.getElementById('header-size-summary');
+      if (sumElem) sumElem.innerText = `${wInfo.text} × ${hInfo.text} × ${dInfo.text}`;
+    }
+
+    function getOptimalCameraZ(W, H) {
+      const aspect = window.innerWidth / window.innerHeight;
+      const fovRad = THREE.MathUtils.degToRad(camera.fov / 2);
+      
+      if (aspect >= 1.0) {
+        // Desktop & Tablet Landscape
+        const zByHeight = (H * 1.22) / (2 * Math.tan(fovRad));
+        const zByWidth = (W * 1.32) / (2 * Math.tan(fovRad) * aspect);
+        return Math.max(zByHeight, zByWidth);
+      } else {
+        // Mobile Portrait & Narrow Devices (aspect < 1.0):
+        // Scale proportionally to narrow width without pushing model into distance
+        const spanW = W * 1.16;
+        const zByWidth = spanW / (2 * Math.tan(fovRad) * aspect);
+        const zByHeight = (H * 1.32) / (2 * Math.tan(fovRad));
+        return Math.max(zByHeight, zByWidth);
+      }
+    }
+
+    function frameCameraToFit(W, H) {
+      const targetZ = getOptimalCameraZ(W, H);
+      const aspect = window.innerWidth / window.innerHeight;
+      const targetY = aspect < 1.0 ? H * 0.52 : H / 2.0;
+      controls.target.set(W / 2.0, targetY, currentDimensions.depth / 2.0);
+      gsap.to(camera.position, {
+        x: W / 2.0,
+        y: targetY,
+        z: targetZ,
+        duration: 1.5,
+        ease: "power2.out",
+        onUpdate: () => {
+          controls.update();
+          updatePromptPosition();
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('status-toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 3800);
+    }
+
+    // =========================================================================
+    // 11. DOOR ANIMATION & INTERACTION
+    // =========================================================================
+    function toggleGates() {
+      if (isAnimating || !leftDoorPivot || !rightDoorPivot) return;
+      isAnimating = true;
+
+      const opening = !isGatesOpen;
+      const targetAngleL = opening ? -Math.PI * 0.62 : 0.0;
+      const targetAngleR = opening ? Math.PI * 0.62 : 0.0;
+
+      const _gText = document.getElementById('btn-gate-text'); if (_gText) _gText.innerText = opening ? "Opening Gates..." : "Closing Gates...";
+                const headerDoorsLabel = document.getElementById('header-doors-label'); if (headerDoorsLabel) headerDoorsLabel.innerText = opening ? 'Close Doors' : 'Open Doors';
+      if (!opening) {
+        document.getElementById('handle-prompt').style.display = 'flex';
+        document.getElementById('prompt-label').innerText = "Click to Open";
+      }
+
+      gsap.to(leftDoorPivot.rotation, {
+        y: targetAngleL,
+        duration: 1.5,
+        ease: "power2.inOut"
+      });
+
+      gsap.to(rightDoorPivot.rotation, {
+        y: targetAngleR,
+        duration: 1.5,
+        ease: "power2.inOut",
+        onComplete: () => {
+          isGatesOpen = opening;
+          isAnimating = false;
+          if (isGatesOpen) {
+            const _gText = document.getElementById('btn-gate-text'); if (_gText) _gText.innerText = "Close Designer Gates";
+                const headerDoorsLabel = document.getElementById('header-doors-label'); if (headerDoorsLabel) headerDoorsLabel.innerText = opening ? 'Close Doors' : 'Open Doors';
+            document.getElementById('handle-prompt').style.display = 'none';
+          } else {
+            const _gText = document.getElementById('btn-gate-text'); if (_gText) _gText.innerText = "Open Designer Gates";
+                const headerDoorsLabel = document.getElementById('header-doors-label'); if (headerDoorsLabel) headerDoorsLabel.innerText = opening ? 'Close Doors' : 'Open Doors';
+            document.getElementById('handle-prompt').style.display = 'flex';
+            document.getElementById('prompt-label').innerText = "Click to Open";
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 12. EVENT LISTENERS & MODAL BINDINGS
+    // =========================================================================
+    const modalOverlay = document.getElementById('modal-overlay');
+
+    function openCreateModal() {
+      modalOverlay.classList.add('active');
+    }
+    function closeCreateModal() {
+      modalOverlay.classList.remove('active');
+    }
+
+    document.getElementById('btn-open-create-modal')?.addEventListener('click', openCreateModal);
+    document.getElementById('btn-quick-create')?.addEventListener('click', openCreateModal);
+    document.getElementById('btn-close-modal')?.addEventListener('click', closeCreateModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeCreateModal();
+    });
+
+    const stoneModal = document.getElementById('stone-calc-modal');
+    if (stoneModal) {
+      stoneModal.addEventListener('click', (e) => {
+        if (e.target === stoneModal) closeStoneCalculator();
+      });
+    }
+
+    // Drawer Toggle
+    const boxDrawer = document.getElementById('box-library-drawer');
+    document.getElementById('btn-toggle-boxes-drawer')?.addEventListener('click', () => {
+      boxDrawer.classList.toggle('open');
+      if (boxDrawer.classList.contains('open') && typeof deselectCustomItem === 'function') {
+        deselectCustomItem();
+      }
+    });
+    document.getElementById('btn-close-drawer')?.addEventListener('click', () => {
+      boxDrawer.classList.remove('open');
+    });
+    document.getElementById('btn-clear-modules')?.addEventListener('click', () => {
+      while(interiorGroup.children.length > 0) {
+        interiorGroup.remove(interiorGroup.children[0]);
+      }
+      placedCustomBoxes = [];
+      updatePlacedModulesUI();
+      showToast("All interior modules cleared.");
+    });
+    document.getElementById('btn-fill-ai-drawer')?.addEventListener('click', () => {
+      generateAIWardrobe(currentDimensions.width, currentDimensions.height, currentDimensions.depth);
+      boxDrawer.classList.remove('open');
+    });
+
+    // Dimension Inputs & Badges
+    const inHFt = document.getElementById('in-h-ft');
+    const inHIn = document.getElementById('in-h-in');
+    const inWFt = document.getElementById('in-w-ft');
+    const inWIn = document.getElementById('in-w-in');
+    const inDFt = document.getElementById('in-d-ft');
+    const inDIn = document.getElementById('in-d-in');
+
+    function updateDimBadges() {
+      const hTotal = Number(inHFt.value) * 12 + Number(inHIn.value);
+      const wTotal = Number(inWFt.value) * 12 + Number(inWIn.value);
+      const dTotal = Number(inDFt.value) * 12 + Number(inDIn.value);
+
+      document.getElementById('badge-height').innerText = `${inHFt.value}' ${inHIn.value}" (${hTotal}")`;
+      document.getElementById('badge-width').innerText = `${inWFt.value}' ${inWIn.value}" (${wTotal}")`;
+      document.getElementById('badge-depth').innerText = `${inDFt.value}' ${inDIn.value}" (${dTotal}")`;
+    }
+
+    [inHFt, inHIn, inWFt, inWIn, inDFt, inDIn].forEach(input => {
+      input.addEventListener('input', updateDimBadges);
+    });
+
+    function applyPreset(hFt, hIn, wFt, wIn, dFt, dIn) {
+      inHFt.value = hFt;
+      inHIn.value = hIn;
+      inWFt.value = wFt;
+      inWIn.value = wIn;
+      inDFt.value = dFt;
+      inDIn.value = dIn;
+      updateDimBadges();
+    }
+
+    // Modal Action Buttons
+    document.getElementById('btn-submit-ai')?.addEventListener('click', () => {
+      const W = ftInToM(inWFt.value, inWIn.value);
+      const H = ftInToM(inHFt.value, inHIn.value);
+      const D = ftInToM(inDFt.value, inDIn.value);
+
+      currentDimensions = { width: W, height: H, depth: D };
+      closeCreateModal();
+      generateAIWardrobe(W, H, D);
+    });
+
+    document.getElementById('btn-submit-manual')?.addEventListener('click', () => {
+      const W = ftInToM(inWFt.value, inWIn.value);
+      const H = ftInToM(inHFt.value, inHIn.value);
+      const D = ftInToM(inDFt.value, inDIn.value);
+
+      currentDimensions = { width: W, height: H, depth: D };
+      closeCreateModal();
+      startEmptyCarcass(W, H, D);
+    });
+
+    document.getElementById('handle-prompt')?.addEventListener('click', toggleGates);
+    document.getElementById('btn-toggle-gates')?.addEventListener('click', toggleGates);
+
+    document.getElementById('btn-view-front')?.addEventListener('click', () => {
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const targetZ = getOptimalCameraZ(W, H);
+      controls.target.set(W / 2.0, H / 2.0, currentDimensions.depth / 2.0);
+      gsap.to(camera.position, {
+        x: W / 2.0,
+        y: H / 2.0,
+        z: targetZ,
+        duration: 1.4,
+        ease: "power2.out",
+        onUpdate: () => controls.update()
+      });
+    });
+
+    document.getElementById('btn-view-persp')?.addEventListener('click', () => {
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      controls.target.set(W / 2.0, H / 2.0, currentDimensions.depth / 2.0);
+      gsap.to(camera.position, {
+        x: W * 1.3,
+        y: H * 0.9,
+        z: W * 1.4,
+        duration: 1.6,
+        ease: "power2.out",
+        onUpdate: () => controls.update()
+      });
+    });
+
+    // =========================================================================
+    // SUBDUED ARCHITECTURAL LIGHTING SYSTEM (NATURAL CONTRAST & STONE TEXTURE)
+    // =========================================================================
+    // 1. Soft Ambient Natural Sky & Floor Bounce Light (lowered to show raw stone texture)
+    const hemiLight = new THREE.HemisphereLight(0xf4efe8, 0x453a32, 0.68);
+    hemiLight.position.set(0, 12, 0);
+    scene.add(hemiLight);
+
+    // 2. Main Architectural Sun / Window Key Light (calibrated soft daylight)
+    const sunLight = new THREE.DirectionalLight(0xfff7ee, 0.98);
+    sunLight.position.set(3.5, 6.0, 4.2);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.camera.near = 0.5;
+    sunLight.shadow.camera.far = 20;
+    sunLight.shadow.bias = -0.00015;
+    sunLight.shadow.radius = 4.0;
+    sunLight.shadow.camera.left = -4.0;
+    sunLight.shadow.camera.right = 4.0;
+    sunLight.shadow.camera.top = 5.0;
+    sunLight.shadow.camera.bottom = -1.0;
+    scene.add(sunLight);
+
+    // 3. Opposite Soft Window Diffuse Fill
+    const fillLight = new THREE.DirectionalLight(0xe0e6ec, 0.45);
+    fillLight.position.set(-4.0, 3.5, 3.5);
+    scene.add(fillLight);
+
+    // 4. Ground Warm Bounce Light
+    const floorBounce = new THREE.DirectionalLight(0xf0e4d6, 0.22);
+    floorBounce.position.set(0, -2.0, 2.5);
+    scene.add(floorBounce);
+
+    // 5. Interior Recessed Ceiling Spotlights (accentuating shelves without blowing out stone)
+    const interiorSpotsGroup = new THREE.Group();
+    scene.add(interiorSpotsGroup);
+
+    let ceilingLightOn = true;
+
+    function updateLighting(W, H, D) {
+      while (interiorSpotsGroup.children.length > 0) {
+        interiorSpotsGroup.remove(interiorSpotsGroup.children[0]);
+      }
+
+      // Add downlights pointing down into the bays
+      const xPositions = [W * 0.22, W * 0.50, W * 0.78];
+      xPositions.forEach(xPos => {
+        const spot = new THREE.SpotLight(0xffeedb, ceilingLightOn ? 0.75 : 0.0);
+        spot.position.set(xPos, H + 0.55, D * 0.85);
+        spot.target.position.set(xPos, H * 0.45, D * 0.2);
+        spot.angle = Math.PI / 4.0;
+        spot.penumbra = 0.75;
+        spot.castShadow = true;
+        spot.shadow.mapSize.width = 1024;
+        spot.shadow.mapSize.height = 1024;
+        spot.shadow.bias = -0.0001;
+        interiorSpotsGroup.add(spot);
+        interiorSpotsGroup.add(spot.target);
+      });
+    }
+
+    // Call updateLighting initially
+    updateLighting(currentDimensions.width, currentDimensions.height, currentDimensions.depth);
+
+    document.getElementById('btn-toggle-light')?.addEventListener('click', () => {
+      ceilingLightOn = !ceilingLightOn;
+      interiorSpotsGroup.children.forEach(child => {
+        if (child.isSpotLight) {
+          child.intensity = ceilingLightOn ? 0.75 : 0.0;
+        }
+      });
+      sunLight.intensity = ceilingLightOn ? 1.15 : 0.65;
+      hemiLight.intensity = ceilingLightOn ? 0.65 : 0.35;
+      showToast(ceilingLightOn ? "💡 Lighting: Natural Ambient Studio" : "🌙 Lighting: Soft Mood Studio");
+    });
+
+    // Update Floating Handle Prompt Position in Screen Coordinates
+    const promptElem = document.getElementById('handle-prompt');
+    const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    const promptLabel = document.getElementById('prompt-label');
+    if (promptLabel) {
+      promptLabel.innerText = isTouchDevice ? "Tap to Open" : "Click to Open";
+    }
+
+    function updatePromptPosition() {
+      if (isGatesOpen || !doorsGroup.visible) {
+        promptElem.style.display = 'none';
+        return;
+      }
+      promptElem.style.display = 'flex';
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const D = currentDimensions.depth;
+      const handleWorldPos = new THREE.Vector3(W / 2.0, H * 0.48, D + 0.055);
+
+      const screenPos = handleWorldPos.clone().project(camera);
+      const x = (screenPos.x * 0.5 + 0.5) * window.innerWidth;
+      const y = (-(screenPos.y * 0.5) + 0.5) * window.innerHeight;
+
+      if (screenPos.z < 1) {
+        // Clamp to screen bounds with safe padding
+        const clampedX = Math.max(75, Math.min(window.innerWidth - 75, x));
+        const clampedY = Math.max(65, Math.min(window.innerHeight - 70, y));
+        promptElem.style.left = `${clampedX}px`;
+        promptElem.style.top = `${clampedY}px`;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x241e1a, 1.0);
+
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const targetZ = getOptimalCameraZ(W, H);
+      const aspect = width / height;
+      const targetY = aspect < 1.0 ? H * 0.52 : H / 2.0;
+      controls.target.set(W / 2.0, targetY, currentDimensions.depth / 2.0);
+      camera.position.set(W / 2.0, targetY, targetZ);
+      controls.update();
+      updatePromptPosition();
+    });
+
+    // =========================================================================
+    // 13. ANIMATION LOOP & INITIALIZATION
+    // =========================================================================
+    
+    // =========================================================================
+    // 14. STONE SLAB CUTTING LIST CALCULATOR & DIMENSION BLUEPRINT OVERLAYS
+    // =========================================================================
+    let isDimensionsVisible = false;
+
+    // Toggle Blueprint Dimension Overlay
+    function toggleDimensionsOverlay() {
+      isDimensionsVisible = !isDimensionsVisible;
+      const overlay = document.getElementById('dimensions-overlay-layer');
+      const btnHeader = document.getElementById('btn-header-dim');
+      const btnBottom = document.getElementById('btn-toggle-dimensions');
+
+      if (isDimensionsVisible) {
+        if (overlay) overlay.classList.add('active');
+        if (btnBottom) btnBottom.classList.add('dim-active');
+        if (btnHeader) btnHeader.classList.add('dim-active');
+        const textElem = document.getElementById('btn-dim-text');
+        if (textElem) textElem.innerText = "Hide Dimensions";
+
+        if (isGatesOpen === false && typeof toggleGates === 'function') {
+          toggleGates(); // Open doors automatically to show all interior compartment dimensions
+        }
+        updateDimensionsOverlay();
+        showToast("📐 Blueprint Mode: All Bay, Drawer & Partition Dimensions Active");
+      } else {
+        if (overlay) {
+          overlay.classList.remove('active');
+          overlay.innerHTML = '';
+        }
+        if (btnBottom) btnBottom.classList.remove('dim-active');
+        if (btnHeader) btnHeader.classList.remove('dim-active');
+        const textElem = document.getElementById('btn-dim-text');
+        if (textElem) textElem.innerText = "Show Dimensions";
+        showToast("Dimensions overlay hidden");
+      }
+    }
+
+    // Update 3D Projecting Dimension Badges across the Almirah
+    // Update 3D Projecting Dimension Badges across the Almirah (Clean Apple Style)
+    function updateDimensionsOverlay() {
+      if (!isDimensionsVisible) return;
+      const overlay = document.getElementById('dimensions-overlay-layer');
+      if (!overlay) return;
+
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const D = currentDimensions.depth;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+      const usableW = W - 2 * T;
+
+      const badges = [];
+
+      // 1. Overall Carcass Dimensions (Clean & non-technical)
+      badges.push({
+        title: "Width",
+        val: mToFtIn(W).text,
+        worldPos: new THREE.Vector3(W / 2.0, H + 0.18, D * 0.7)
+      });
+
+      badges.push({
+        title: "Height",
+        val: mToFtIn(H).text,
+        worldPos: new THREE.Vector3(-0.25, H / 2.0, D * 0.7)
+      });
+
+      // 2. If user has selected an item, highlight its dimension!
+      if (selectedItem) {
+        badges.push({
+          title: selectedItem.name,
+          val: (selectedItem.type === 'vertical_partition') ? `${mToFtIn(selectedItem.h).text} High` : `${mToFtIn(selectedItem.w).text} Wide`,
+          worldPos: new THREE.Vector3(selectedItem.x + selectedItem.w / 2.0, selectedItem.z + selectedItem.h / 2.0, D * 0.9)
+        });
+      } else if (placedCustomBoxes.length > 0) {
+        // Show dimensions for placed partitions
+        placedCustomBoxes.forEach((item, idx) => {
+          if (idx < 5) { // Cap at 5 clean badges to avoid clutter
+            badges.push({
+              title: item.name.replace(' Slab (1" Granite)', '').replace(' Unit', ''),
+              val: (item.type === 'vertical_partition') ? `${mToFtIn(item.h).text} H` : `${mToFtIn(item.w).text} W`,
+              worldPos: new THREE.Vector3(item.x + item.w / 2.0, item.z + item.h / 2.0, D * 0.8)
+            });
+          }
+        });
+      } else {
+        // AI Layout: Show clean Bay Widths
+        if (W >= 2.0) {
+          const leftBayW = usableW * 0.38;
+          const centerBayW = usableW * 0.24;
+          const rightBayW = usableW - leftBayW - centerBayW - 2 * T;
+
+          badges.push({
+            title: "Left Bay",
+            val: mToFtIn(leftBayW).text,
+            worldPos: new THREE.Vector3(T + leftBayW / 2.0, zBaseTop + 0.2, D * 0.8)
+          });
+          badges.push({
+            title: "Center Tower",
+            val: mToFtIn(centerBayW).text,
+            worldPos: new THREE.Vector3(T + leftBayW + T + centerBayW / 2.0, zBaseTop + 0.2, D * 0.8)
+          });
+          badges.push({
+            title: "Right Bay",
+            val: mToFtIn(rightBayW).text,
+            worldPos: new THREE.Vector3(W - T - rightBayW / 2.0, zBaseTop + 0.2, D * 0.8)
+          });
+        }
+      }
+
+      // Convert 3D world coordinates to 2D screen pixels
+      let html = '';
+      badges.forEach((b) => {
+        const screenPos = b.worldPos.clone().project(camera);
+        if (screenPos.z < 1) {
+          const rawX = (screenPos.x * 0.5 + 0.5) * window.innerWidth;
+          const rawY = (-(screenPos.y * 0.5) + 0.5) * window.innerHeight;
+          // Clamp safely within viewport to avoid header and bottom bar overlaps
+          const x = Math.max(90, Math.min(window.innerWidth - 90, rawX));
+          const y = Math.max(105, Math.min(window.innerHeight - 85, rawY));
+          html += `
+            <div class="dim-callout" style="left: ${x}px; top: ${y}px;">
+              <span class="dim-callout-title">${b.title}</span>
+              <span class="dim-callout-val">${b.val}</span>
+              <span class="dim-callout-tag">${b.tag}</span>
+            </div>
+          `;
+        }
+      });
+
+      overlay.innerHTML = html;
+    }
+
+    // =========================================================================
+    // STONE SLABS QUANTITY & CUTTING LIST ENGINE
+    // =========================================================================
+    function calculateStoneSlabs() {
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const D = currentDimensions.depth;
+      const zBaseTop = PLINTH_H + T;
+      const zMaxTop = H - T;
+      const usableW = W - 2 * T;
+
+      // Fixed depth of all slabs is 2' 0" (or current depth in ft/in)
+      const depthFtIn = mToFtIn(D);
+      const fixedDepthLabel = `${depthFtIn.ft}' ${depthFtIn.inch}"`;
+      const fixedDepthValFt = D / 0.3048; // in feet
+
+      const rawSlabs = [];
+
+      function addSlab(name, lengthM, qty = 1, category = "Structure") {
+        const lInfo = mToFtIn(lengthM);
+        const lengthFt = lengthM / 0.3048;
+        const areaSqFt = lengthFt * fixedDepthValFt;
+        rawSlabs.push({
+          name: name,
+          lengthM: lengthM,
+          lengthText: `${lInfo.ft}' ${lInfo.inch}"`,
+          sizeLabel: `${lInfo.ft}' ${lInfo.inch}" × ${fixedDepthLabel}`,
+          qty: qty,
+          areaPerPiece: areaSqFt,
+          totalArea: areaSqFt * qty,
+          category: category
+        });
+      }
+
+      // 1. OUTER CARCASS SLABS (Fixed Full-Length Slabs)
+      addSlab("Top Cap Slab (Full Span)", W, 1, "Outer Carcass");
+      addSlab("Base Foundation Slab (Full Span)", W, 1, "Outer Carcass");
+      addSlab("Outer Left Side Wall (Full Height)", H - PLINTH_H - 2*T, 1, "Outer Carcass");
+      addSlab("Outer Right Side Wall (Full Height)", H - PLINTH_H - 2*T, 1, "Outer Carcass");
+
+      // 2. CHECK INTERIOR: Custom Placed Modules / Partitions OR Default AI Layout
+      if (placedCustomBoxes.length > 0) {
+        placedCustomBoxes.forEach((item) => {
+          if (item.type === 'vertical_partition') {
+            const hInfo = mToFtIn(item.h);
+            addSlab(`Vertical Divider (${hInfo.text} Partition)`, item.h, 1, "Partitions");
+          } else if (item.type === 'horizontal_partition' || item.type === 'folded_shelf' || item.type === 'loft_shelf') {
+            const wInfo = mToFtIn(item.w);
+            addSlab(`Horizontal Shelf (${wInfo.text} Span)`, item.w, 1, "Shelves");
+          } else if (item.type === 'coat_bay') {
+            addSlab("Coat Bay Lower Granite Deck", item.w, 1, "Cabinets");
+          } else if (item.type === 'shirt_bay') {
+            addSlab("Shirt Bay Intermediate Granite Shelf", item.w, 1, "Cabinets");
+            addSlab("Shirt Bay Lower Granite Deck", item.w, 1, "Cabinets");
+          } else if (item.type === 'drawer_unit') {
+            addSlab("Twin Drawer Unit Granite Cap Slab", item.w, 1, "Cabinets");
+          } else if (item.type === 'locker_vault') {
+            addSlab("Security Locker Granite Cap Slab", item.w, 1, "Cabinets");
+          } else if (item.type === 'pigeonhole_stack') {
+            addSlab("Pigeonhole Granite Tier Shelves", item.w, 3, "Organizers");
+          } else if (item.type === 'shoe_cubby') {
+            addSlab("Shoe Cubby Granite Deck", item.w, 1, "Organizers");
+            addSlab("Shoe Cubby Vertical Divider Slab", item.h, 1, "Partitions");
+          }
+        });
+      } else {
+        // AI Smart Wardrobe Configuration
+        const loftH = 0.45;
+        const zLoft = H - T - loftH;
+        addSlab("Overhead Luggage Loft Shelf (Full Span)", usableW, 1, "Shelves");
+
+        const numLoftBays = W >= 2.4 ? 3 : 2;
+        if (numLoftBays > 1) {
+          addSlab("Loft Vertical Divider Slabs", loftH, numLoftBays - 1, "Partitions");
+        }
+
+        if (W >= 2.0) {
+          const leftBayW = usableW * 0.38;
+          const centerBayW = usableW * 0.24;
+          const rightBayW = usableW - leftBayW - centerBayW - 2 * T;
+
+          // Two full-height vertical partitions
+          const dividerH = zLoft - zBaseTop;
+          addSlab("Full-Height Vertical Dividers", dividerH, 2, "Partitions");
+
+          // Left coat bay shoe shelf
+          addSlab("Coat Bay Boot Shelf", leftBayW, 1, "Shelves");
+
+          // Center tower slabs
+          addSlab("Twin Drawer Granite Cap Slab", centerBayW, 1, "Cabinets");
+          addSlab("Security Locker Granite Cap Slab", centerBayW, 1, "Cabinets");
+          addSlab("Pigeonhole Granite Tier Shelves", centerBayW, 2, "Organizers");
+
+          // Right bay folded shelf and shoe shelf
+          addSlab("Right Folded Clothes Shelf", rightBayW, 1, "Shelves");
+          addSlab("Right Shoe Shelf", rightBayW, 1, "Shelves");
+          addSlab("Shoe Cubby Vertical Divider Slab", 0.35, 1, "Partitions");
+        } else {
+          const colW = (usableW - T) / 2.0;
+          addSlab("Center Vertical Divider Slab", zLoft - zBaseTop, 1, "Partitions");
+          addSlab("Drawer Unit Granite Cap Slab", colW, 1, "Cabinets");
+          addSlab("Security Locker Granite Cap Slab", colW, 1, "Cabinets");
+          addSlab("Shoe Shelf Slab", colW, 1, "Shelves");
+        }
+      }
+
+      // Ground Plinth Skirting Trim
+      const plinthArea = (W / 0.3048) * (PLINTH_H / 0.3048);
+      rawSlabs.push({
+        name: "Plinth Skirting Base (Ground Kickboard)",
+        lengthM: W,
+        lengthText: `${mToFtIn(W).text}`,
+        sizeLabel: `${mToFtIn(W).text} × 4" (Cut from 2' Slab)`,
+        qty: 1,
+        areaPerPiece: plinthArea,
+        totalArea: plinthArea,
+        category: "Foundation"
+      });
+
+      // Group identical slab sizes for the cutting schedule
+      const groupedMap = new Map();
+      rawSlabs.forEach(s => {
+        const key = s.sizeLabel + '__' + s.name;
+        if (groupedMap.has(key)) {
+          const item = groupedMap.get(key);
+          item.qty += s.qty;
+          item.totalArea += s.totalArea;
+        } else {
+          groupedMap.set(key, { ...s });
+        }
+      });
+
+      const groupedList = Array.from(groupedMap.values());
+
+      let totalPieces = 0;
+      let totalSqFt = 0;
+      let totalRunningFt = 0;
+
+      groupedList.forEach(s => {
+        totalPieces += s.qty;
+        totalSqFt += s.totalArea;
+        totalRunningFt += (s.lengthM / 0.3048) * s.qty;
+      });
+
+      const weightLbs = totalSqFt * 14.5;
+      const weightKg = weightLbs * 0.453592;
+      const marginSqFt = totalSqFt * 1.07; // 7% standard stonemason cutting buffer
+
+      return {
+        slabs: groupedList,
+        totalPieces: totalPieces,
+        totalSqFt: totalSqFt.toFixed(1),
+        totalRunningFt: totalRunningFt.toFixed(1),
+        fixedDepthLabel: fixedDepthLabel,
+        weightLbs: Math.round(weightLbs),
+        weightKg: Math.round(weightKg),
+        marginSqFt: marginSqFt.toFixed(1)
+      };
+    }
+
+    // Open Stone Calculator Modal and Populate Data
+    function openStoneCalculator() {
+      const modal = document.getElementById('stone-calc-modal');
+      if (!modal) return;
+
+      const calc = calculateStoneSlabs();
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const D = currentDimensions.depth;
+
+      document.getElementById('calc-sub-dims').innerText = `Calculated for your ${mToFtIn(W).text} W × ${mToFtIn(H).text} H × ${mToFtIn(D).text} D configuration with ${calc.fixedDepthLabel} standard slab depth.`;
+      document.getElementById('calc-total-slabs').innerText = `${calc.totalPieces} Pieces`;
+      document.getElementById('calc-total-area').innerText = `${calc.totalSqFt} sq ft`;
+      document.getElementById('calc-recommended-area').innerText = `Rec: ${calc.marginSqFt} sq ft (+7% margin)`;
+      document.getElementById('calc-fixed-depth').innerText = calc.fixedDepthLabel;
+      const depthTh = document.getElementById('calc-table-depth-th');
+      if (depthTh) depthTh.innerText = `Slab Size (Length × ${calc.fixedDepthLabel} Depth)`;
+      document.getElementById('calc-total-weight').innerText = `~${calc.weightLbs.toLocaleString()} lbs`;
+      document.getElementById('calc-weight-kg').innerText = `~${calc.weightKg.toLocaleString()} kg solid stone`;
+
+      let tbodyHtml = '';
+      calc.slabs.forEach((s, idx) => {
+        tbodyHtml += `
+          <tr>
+            <td>${idx + 1}</td>
+            <td style="font-weight: 600;">${s.name}</td>
+            <td class="dim-col">${s.sizeLabel}</td>
+            <td class="qty-col">${s.qty}</td>
+            <td>${s.totalArea.toFixed(1)} sq ft</td>
+            <td><span style="background: rgba(212, 175, 55, 0.15); color: #d4af37; padding: 3px 8px; border-radius: 6px; font-size: 11px;">${s.category}</span></td>
+          </tr>
+        `;
+      });
+
+      document.getElementById('calc-table-tbody').innerHTML = tbodyHtml;
+      modal.classList.add('active');
+    }
+
+    function closeStoneCalculator() {
+      const modal = document.getElementById('stone-calc-modal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    // Copy formatted cutting list to clipboard
+    function copyCuttingListToClipboard() {
+      const calc = calculateStoneSlabs();
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const D = currentDimensions.depth;
+
+      let text = `====================================================\n`;
+      text += `1" (25mm) RAW GREY GRANITE ALMIRAH CUTTING LIST\n`;
+      text += `Wardrobe Size: ${mToFtIn(W).text} Width × ${mToFtIn(H).text} Height × ${mToFtIn(D).text} Depth\n`;
+      text += `Fixed Slab Depth: ${calc.fixedDepthLabel}\n`;
+      text += `Total Slabs Required: ${calc.totalPieces} Pieces\n`;
+      text += `Total Stone Area: ${calc.totalSqFt} Sq Ft (Rec. with 7% margin: ${calc.marginSqFt} Sq Ft)\n`;
+      text += `Estimated Total Weight: ~${calc.weightLbs.toLocaleString()} lbs (~${calc.weightKg.toLocaleString()} kg)\n`;
+      text += `====================================================\n\n`;
+      text += `ITEMIZED SLAB SCHEDULE:\n`;
+
+      calc.slabs.forEach((s, idx) => {
+        text += `${idx + 1}. ${s.name}\n`;
+        text += `   Size: ${s.sizeLabel} | Qty: ${s.qty} | Area: ${s.totalArea.toFixed(1)} sq ft (${s.category})\n`;
+      });
+
+      text += `\nGenerated by Custom Architectural Almirah Studio.`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("📋 Cutting List copied to clipboard!");
+        });
+      } else {
+        showToast("Cutting list ready.");
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      updatePromptPosition();
+      if (isDimensionsVisible) updateDimensionsOverlay();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Initial setup with standard 7' 0" x 8' 0" x 2' 0" AI Wardrobe
+    updateSpecsUI(currentDimensions.width, currentDimensions.height, currentDimensions.depth);
+    generateAIWardrobe(currentDimensions.width, currentDimensions.height, currentDimensions.depth);
+
+    // Initial intro framing
+    setTimeout(() => {
+      frameCameraToFit(currentDimensions.width, currentDimensions.height);
+    }, 200);
+
+    // =========================================================================
+    // APPLE MINIMALIST INTERFACE & VIEW CONTROLLERS
+    // =========================================================================
+
+
+    function openDimensionsModal() {
+      if (typeof openCreateModal === 'function') openCreateModal();
+    }
+
+    function switchToFrontView() {
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      const targetZ = getOptimalCameraZ(W, H);
+      controls.target.set(W / 2.0, H / 2.0, currentDimensions.depth / 2.0);
+      gsap.to(camera.position, {
+        x: W / 2.0,
+        y: H / 2.0,
+        z: targetZ,
+        duration: 1.0,
+        ease: "power2.out",
+        onUpdate: () => controls.update()
+      });
+      document.getElementById('btn-view-front')?.classList.add('active');
+      document.getElementById('btn-view-persp')?.classList.remove('active');
+      showToast("Front Elevation View");
+    }
+
+    function switchToPerspectiveView() {
+      const W = currentDimensions.width;
+      const H = currentDimensions.height;
+      controls.target.set(W / 2.0, H / 2.0, currentDimensions.depth / 2.0);
+      gsap.to(camera.position, {
+        x: W * 1.3,
+        y: H * 0.9,
+        z: W * 1.4,
+        duration: 1.2,
+        ease: "power2.out",
+        onUpdate: () => controls.update()
+      });
+      document.getElementById('btn-view-persp')?.classList.add('active');
+      document.getElementById('btn-view-front')?.classList.remove('active');
+      showToast("3D Orbit View");
+    }
+
+    function resetToDefaultView() {
+      switchToPerspectiveView();
+    }
+
+  </script>
+
+  <!-- Apple Right-Side Inspector Panel (Leaves 3D Slab View 100% Unobstructed) -->
+  <aside id="inspector-dock" class="apple-inspector-panel">
+    <!-- Header: Title & Actions -->
+    <div class="inspector-header">
+      <div class="inspector-title-box">
+        <span class="inspector-icon" id="dock-item-icon">📐</span>
+        <div>
+          <h3 class="inspector-name" id="dock-item-name">Vertical Divider</h3>
+          <span class="inspector-subtitle" id="dock-dim-badge">1" Raw Granite Slab</span>
+        </div>
+      </div>
+      <div class="inspector-header-buttons">
+        <button class="btn-inspector-trash" id="btn-dock-delete" onclick="deleteSelectedItem()" title="Delete Partition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18m-2 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        </button>
+        <button class="btn-inspector-close" onclick="deselectCustomItem()" title="Close Inspector">✕</button>
+      </div>
+    </div>
+
+    <!-- Clean Vertical Controls Stack -->
+    <div class="inspector-controls-stack">
+      <!-- 1. Position Slider (Left / Right for vertical, Up / Down for horizontal) -->
+      <div class="inspector-control-card" id="dock-group-pos-x">
+        <div class="control-header-row">
+          <span class="control-label">Position</span>
+          <span class="control-badge" id="dock-val-x">3' 2"</span>
+        </div>
+        <div class="slider-touch-row">
+          <button class="btn-stepper" onclick="stepItemPos('x', -0.0254)" title="Move left 1 inch">‹</button>
+          <input type="range" class="apple-range" id="dock-slider-x" min="0" max="1000" step="1" oninput="onDockSliderInput('x', this.value)">
+          <button class="btn-stepper" onclick="stepItemPos('x', 0.0254)" title="Move right 1 inch">›</button>
+        </div>
+      </div>
+
+      <!-- Elevation Z (For horizontal shelves or vertical offset) -->
+      <div class="inspector-control-card" id="dock-group-pos-z">
+        <div class="control-header-row">
+          <span class="control-label">Shelf Elevation</span>
+          <span class="control-badge" id="dock-val-z">3' 6"</span>
+        </div>
+        <div class="slider-touch-row">
+          <button class="btn-stepper" onclick="stepItemPos('z', -0.0254)">‹</button>
+          <input type="range" class="apple-range" id="dock-slider-z" min="0" max="1000" step="1" oninput="onDockSliderInput('z', this.value)">
+          <button class="btn-stepper" onclick="stepItemPos('z', 0.0254)">›</button>
+        </div>
+      </div>
+
+      <!-- 2. Dimension Slider: Height (for vertical divider) -->
+      <div class="inspector-control-card" id="dock-group-height">
+        <div class="control-header-row">
+          <span class="control-label">Partition Height</span>
+          <span class="control-badge" id="dock-val-h">7' 6"</span>
+        </div>
+        <div class="slider-touch-row">
+          <button class="btn-stepper" onclick="stepItemDim('h', -0.0254)">‹</button>
+          <input type="range" class="apple-range" id="dock-slider-h" min="0" max="1000" step="1" oninput="onDockSliderInput('h', this.value)">
+          <button class="btn-stepper" onclick="stepItemDim('h', 0.0254)">›</button>
+        </div>
+      </div>
+
+      <!-- Dimension Slider: Width (for shelf) -->
+      <div class="inspector-control-card" id="dock-group-width">
+        <div class="control-header-row">
+          <span class="control-label">Shelf Width</span>
+          <span class="control-badge" id="dock-val-w">2' 4"</span>
+        </div>
+        <div class="slider-touch-row">
+          <button class="btn-stepper" onclick="stepItemDim('w', -0.0254)">‹</button>
+          <input type="range" class="apple-range" id="dock-slider-w" min="0" max="1000" step="1" oninput="onDockSliderInput('w', this.value)">
+          <button class="btn-stepper" onclick="stepItemDim('w', 0.0254)">›</button>
+        </div>
+      </div>
+
+      <!-- 3. Smart One-Click Presets -->
+      <div class="inspector-presets-card">
+        <span class="presets-section-title">Quick Presets</span>
+        <div class="segmented-presets" id="dock-presets-container">
+          <!-- Populated dynamically with clean segmented buttons -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- Stone Slabs Cutting List & Calculator Modal -->
+  <div id="stone-calc-modal">
+    <div class="calc-card">
+      <div class="calc-header">
+        <div>
+          <div class="calc-title">
+            <span>💎</span> 1" Raw Granite Slabs & Cutting List Calculator
+          </div>
+          <div class="calc-subtitle" id="calc-sub-dims">Calculated based on 2' 0" fixed slab depth for your almirah configuration.</div>
+        </div>
+        <button class="modal-close" onclick="closeStoneCalculator()">✕</button>
+      </div>
+
+      <div class="calc-body">
+        <!-- 4 Key Metric Cards -->
+        <div class="calc-metrics-grid">
+          <div class="calc-metric-box">
+            <span class="calc-metric-label">Total Slabs Needed</span>
+            <span class="calc-metric-val" id="calc-total-slabs">14 Pieces</span>
+            <span class="calc-metric-sub">1" Raw Grey Granite</span>
+          </div>
+          <div class="calc-metric-box">
+            <span class="calc-metric-label">Total Stone Area</span>
+            <span class="calc-metric-val" id="calc-total-area">124.5 sq ft</span>
+            <span class="calc-metric-sub" id="calc-recommended-area">Rec: 133 sq ft (+7% margin)</span>
+          </div>
+          <div class="calc-metric-box">
+            <span class="calc-metric-label">Fixed Slab Depth</span>
+            <span class="calc-metric-val" id="calc-fixed-depth">2' 0" (24")</span>
+            <span class="calc-metric-sub">Standard Almirah Slab</span>
+          </div>
+          <div class="calc-metric-box">
+            <span class="calc-metric-label">Estimated Weight</span>
+            <span class="calc-metric-val" id="calc-total-weight">~1,805 lbs</span>
+            <span class="calc-metric-sub" id="calc-weight-kg">~819 kg solid stone</span>
+          </div>
+        </div>
+
+        <!-- Slabs Cutting List Table -->
+        <div class="calc-table-wrap">
+          <table class="calc-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Component Description</th>
+                <th id="calc-table-depth-th">Slab Size (Length × Depth)</th>
+                <th>Qty</th>
+                <th>Area (Sq Ft)</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody id="calc-table-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="calc-footer">
+        <button class="btn-calc-action secondary" onclick="copyCuttingListToClipboard()">📋 Copy Cutting List</button>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn-calc-action secondary" onclick="window.print()">🖨️ Print Schedule</button>
+          <button class="btn-calc-action primary" onclick="closeStoneCalculator()">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

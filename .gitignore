@@ -1,0 +1,23 @@
+# Blender binary 3D files
+*.blend
+*.blend1
+*.fbx
+*.glb
+*.obj
+*.mtl
+
+# Python scripts & local logs
+*.py
+*.pyc
+__pycache__/
+*.log
+
+# Build & deployment directories
+.vercel/
+dist/
+.user_uploaded/
+browser_sandbox/
+
+# OS files
+.DS_Store
+Thumbs.db
