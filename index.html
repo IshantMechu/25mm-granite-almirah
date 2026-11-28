@@ -2723,7 +2723,7 @@
 
       // Authentic clean dark slate-charcoal granite matrix (from user's quarry slab photo)
       // Zero mud, zero sand, zero yellow tint, rich dark charcoal granite
-      ctx.fillStyle = '#15191e';
+      ctx.fillStyle = '#111417';
       ctx.fillRect(0, 0, 1024, 1024);
 
       // 1. Natural horizontal mineral foliation bands (matching bedding plane of quarry slab)
@@ -2733,9 +2733,9 @@
         const radX = 140 + Math.random() * 260;
         const radY = 40 + Math.random() * 70;
         const grad = ctx.createRadialGradient(x, y, 6, x, y, radX);
-        const col = Math.random() > 0.5 ? 'rgba(18, 22, 27, 0.65)' : 'rgba(34, 40, 48, 0.45)';
+        const col = Math.random() > 0.5 ? 'rgba(13, 16, 19, 0.65)' : 'rgba(25, 30, 36, 0.45)';
         grad.addColorStop(0, col);
-        grad.addColorStop(1, 'rgba(21, 25, 30, 0)');
+        grad.addColorStop(1, 'rgba(17, 20, 23, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.ellipse(x, y, radX, radY, (Math.random() - 0.5) * 0.20, 0, Math.PI * 2);
@@ -2831,15 +2831,15 @@
 
     const graniteMaterial = new THREE.MeshStandardMaterial({
       map: proceduralGraniteTex,
-      roughness: 0.86,
+      roughness: 0.88,
       metalness: 0.02,
-      color: 0xffffff,
+      color: 0xcccccc,
       bumpMap: proceduralGraniteTex,
       bumpScale: 0.004
     });
 
     // Load authentic 2048x2048 stone texture rendered directly from the Blender Cycles shader
-    textureLoader.load('textures/raw_granite_diffuse.jpg', (tex) => {
+    textureLoader.load('textures/raw_granite_diffuse.jpg?v=deepdark', (tex) => {
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
       tex.repeat.set(1.0, 1.0);
@@ -2848,7 +2848,7 @@
       graniteMaterial.needsUpdate = true;
     });
 
-    textureLoader.load('textures/raw_granite_normal.jpg', (tex) => {
+    textureLoader.load('textures/raw_granite_normal.jpg?v=deepdark', (tex) => {
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
       tex.repeat.set(1.0, 1.0);
@@ -2857,7 +2857,7 @@
       graniteMaterial.needsUpdate = true;
     });
 
-    textureLoader.load('textures/raw_granite_roughness.jpg', (tex) => {
+    textureLoader.load('textures/raw_granite_roughness.jpg?v=deepdark', (tex) => {
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
       tex.repeat.set(1.0, 1.0);
