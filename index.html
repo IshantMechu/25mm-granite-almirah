@@ -2374,58 +2374,64 @@
       canvas.height = 1024;
       const ctx = canvas.getContext('2d');
 
-      // Authentic slate-grey granite matrix matching Blender Cycles shader
-      ctx.fillStyle = '#363c42'; // Darker neutral slate matrix, zero yellow
+      // Authentic clean dark slate-charcoal granite matrix (from user's quarry slab photo)
+      // Zero mud, zero sand, zero yellow tint
+      ctx.fillStyle = '#2f353c';
       ctx.fillRect(0, 0, 1024, 1024);
 
-      // 1. Natural broad tonal cloudy shifts (macro mineral density across slab)
-      for (let i = 0; i < 28; i++) {
+      // 1. Natural horizontal mineral foliation bands (matching bedding plane of quarry slab)
+      for (let i = 0; i < 38; i++) {
         const x = Math.random() * 1024;
         const y = Math.random() * 1024;
-        const rad = 140 + Math.random() * 240;
-        const grad = ctx.createRadialGradient(x, y, 10, x, y, rad);
-        const col = Math.random() > 0.5 ? 'rgba(56, 64, 70, 0.55)' : 'rgba(92, 100, 106, 0.45)';
+        const radX = 140 + Math.random() * 260;
+        const radY = 40 + Math.random() * 70;
+        const grad = ctx.createRadialGradient(x, y, 6, x, y, radX);
+        const col = Math.random() > 0.5 ? 'rgba(38, 44, 50, 0.65)' : 'rgba(64, 72, 80, 0.45)';
         grad.addColorStop(0, col);
-        grad.addColorStop(1, 'rgba(78, 86, 92, 0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 1024, 1024);
-      }
-
-      // 2. Large soft organic mineral pearls & cloud patches (matching Blender Voronoi Scale A)
-      for (let i = 0; i < 28; i++) {
-        const x = Math.random() * 1024;
-        const y = Math.random() * 1024;
-        const rad = 28 + Math.random() * 50;
-        const grad = ctx.createRadialGradient(x, y, 2, x, y, rad);
-        const alpha = 0.50 + Math.random() * 0.35;
-        grad.addColorStop(0, 'rgba(218, 225, 230, ' + alpha + ')');
-        grad.addColorStop(0.4, 'rgba(190, 198, 204, ' + (alpha * 0.65) + ')');
-        grad.addColorStop(0.8, 'rgba(148, 156, 162, ' + (alpha * 0.25) + ')');
-        grad.addColorStop(1, 'rgba(105, 114, 120, 0)');
+        grad.addColorStop(1, 'rgba(47, 53, 60, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.ellipse(x, y, radX, radY, (Math.random() - 0.5) * 0.20, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 3. Medium organic mineral pearls (matching Blender Voronoi Scale B)
-      for (let i = 0; i < 55; i++) {
+      // 2. Horizontal elongated almond / augen-shaped crystal pearls (matching user's quarry slab)
+      // Natural 2:1 to 3:1 aspect ratio, oriented horizontally along the slab
+      for (let i = 0; i < 36; i++) {
         const x = Math.random() * 1024;
         const y = Math.random() * 1024;
-        const rad = 14 + Math.random() * 20;
-        const grad = ctx.createRadialGradient(x, y, 1, x, y, rad);
-        const alpha = 0.45 + Math.random() * 0.35;
-        grad.addColorStop(0, 'rgba(224, 230, 235, ' + alpha + ')');
-        grad.addColorStop(0.5, 'rgba(196, 204, 210, ' + (alpha * 0.50) + ')');
-        grad.addColorStop(1, 'rgba(140, 148, 154, 0)');
+        const radX = 22 + Math.random() * 26; // horizontally elongated lens
+        const radY = 9 + Math.random() * 11;  // vertical thickness
+        const grad = ctx.createRadialGradient(x, y, 2, x, y, Math.max(radX, radY));
+        const alpha = 0.52 + Math.random() * 0.32;
+        grad.addColorStop(0, 'rgba(215, 224, 232, ' + alpha + ')');
+        grad.addColorStop(0.5, 'rgba(175, 186, 194, ' + (alpha * 0.60) + ')');
+        grad.addColorStop(0.85, 'rgba(120, 130, 138, ' + (alpha * 0.20) + ')');
+        grad.addColorStop(1, 'rgba(60, 68, 75, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.ellipse(x, y, radX, radY, (Math.random() - 0.5) * 0.22, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Note: All small white dots / tiny speckles completely removed.
-      // Pure replica of Blender Cycles procedural raw granite.
+      // 3. Medium organic crystalline clusters (following horizontal foliation)
+      for (let i = 0; i < 48; i++) {
+        const x = Math.random() * 1024;
+        const y = Math.random() * 1024;
+        const radX = 12 + Math.random() * 15;
+        const radY = 6 + Math.random() * 8;
+        const grad = ctx.createRadialGradient(x, y, 1, x, y, Math.max(radX, radY));
+        const alpha = 0.42 + Math.random() * 0.28;
+        grad.addColorStop(0, 'rgba(200, 210, 218, ' + alpha + ')');
+        grad.addColorStop(0.6, 'rgba(155, 165, 174, ' + (alpha * 0.50) + ')');
+        grad.addColorStop(1, 'rgba(70, 78, 86, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(x, y, radX, radY, (Math.random() - 0.5) * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Note: Clean quarry granite replica. All mud, sand, and tiny speckles eliminated.
 
       const tex = new THREE.CanvasTexture(canvas);
       tex.wrapS = THREE.RepeatWrapping;
