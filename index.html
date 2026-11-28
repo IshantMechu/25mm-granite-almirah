@@ -2375,8 +2375,8 @@
       const ctx = canvas.getContext('2d');
 
       // Authentic clean dark slate-charcoal granite matrix (from user's quarry slab photo)
-      // Zero mud, zero sand, zero yellow tint
-      ctx.fillStyle = '#2f353c';
+      // Zero mud, zero sand, zero yellow tint, darker rich slate
+      ctx.fillStyle = '#242930';
       ctx.fillRect(0, 0, 1024, 1024);
 
       // 1. Natural horizontal mineral foliation bands (matching bedding plane of quarry slab)
@@ -2386,9 +2386,9 @@
         const radX = 140 + Math.random() * 260;
         const radY = 40 + Math.random() * 70;
         const grad = ctx.createRadialGradient(x, y, 6, x, y, radX);
-        const col = Math.random() > 0.5 ? 'rgba(38, 44, 50, 0.65)' : 'rgba(64, 72, 80, 0.45)';
+        const col = Math.random() > 0.5 ? 'rgba(30, 35, 40, 0.65)' : 'rgba(54, 60, 68, 0.45)';
         grad.addColorStop(0, col);
-        grad.addColorStop(1, 'rgba(47, 53, 60, 0)');
+        grad.addColorStop(1, 'rgba(36, 41, 48, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.ellipse(x, y, radX, radY, (Math.random() - 0.5) * 0.20, 0, Math.PI * 2);
