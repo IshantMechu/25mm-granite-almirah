@@ -1916,44 +1916,386 @@
       display: none; /* Hide confusing technical jargon tags for beginners */
     }
 
-    /* Mobile Adaptations */
-    @media (max-width: 768px) {
+    /* Desktop/Mobile Utility Visibility */
+    .mobile-only { display: none !important; }
+    .desktop-only { display: flex !important; }
+    .mobile-drag-handle { display: none; }
+    .mobile-inspector-tabs { display: none; }
+
+    /* Mobile Adaptations (Apple Clean Ergonomic Layout) */
+    @media (max-width: 900px) {
+      header.apple-header,
       .apple-header {
-        top: 10px;
-        left: 12px;
-        right: 12px;
-        gap: 6px;
+        top: 8px !important;
+        left: 8px !important;
+        right: 8px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        height: 36px !important;
+        width: calc(100% - 16px) !important;
+        pointer-events: none !important;
+        background: none !important;
+        border: none !important;
+        padding: 0 !important;
       }
+      .apple-brand {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 3px 8px !important;
+        height: 30px !important;
+        border-radius: 999px !important;
+        flex-shrink: 0 !important;
+        pointer-events: auto !important;
+      }
+      .brand-mark {
+        font-size: 11px !important;
+        font-weight: 800 !important;
+      }
+      .brand-sub {
+        display: none !important;
+      }
+      .apple-size-pill {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 3px 8px !important;
+        height: 30px !important;
+        font-size: 11px !important;
+        flex-shrink: 1 !important;
+        min-width: 0 !important;
+        pointer-events: auto !important;
+      }
+      .size-pill-icon { font-size: 11px !important; }
+      .size-pill-text {
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .size-pill-edit { display: none !important; }
+      .apple-header-actions {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 4px !important;
+        width: auto !important;
+        flex-shrink: 0 !important;
+        pointer-events: auto !important;
+      }
+      .btn-apple-ai {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 3px 8px !important;
+        height: 30px !important;
+        font-size: 11px !important;
+        gap: 3px !important;
+        border-radius: 999px !important;
+        width: auto !important;
+        pointer-events: auto !important;
+      }
+      .btn-apple-glass {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 3px 8px !important;
+        height: 30px !important;
+        font-size: 11px !important;
+        border-radius: 999px !important;
+        width: auto !important;
+        pointer-events: auto !important;
+      }
+      #header-doors-label { display: none !important; }
+      #status-toast {
+        top: 48px !important;
+        font-size: 11px !important;
+        padding: 5px 12px !important;
+        max-width: 90vw !important;
+        z-index: 1500 !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-only { display: flex !important; }
+      .desktop-only { display: none !important; }
+
+      /* Sleek Unified Single-Row Top Navigation */
+      header.apple-header,
+      .apple-header {
+        top: 8px !important;
+        left: 8px !important;
+        right: 8px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        height: 36px !important;
+        width: calc(100% - 16px) !important;
+        pointer-events: none !important;
+      }
+      .apple-brand {
+        padding: 3px 8px;
+        height: 32px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .brand-mark { font-size: 12px; font-weight: 800; }
       .brand-sub { display: none; }
-      .apple-size-pill { padding: 6px 12px; font-size: 11px; }
-      .btn-apple-ai { padding: 6px 12px; font-size: 11px; }
-      .btn-apple-glass { padding: 6px 12px; font-size: 11px; }
       
+      .apple-size-pill {
+        padding: 3px 8px;
+        height: 32px;
+        font-size: 11px;
+        flex-shrink: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .size-pill-icon { font-size: 12px; }
+      .size-pill-text { font-size: 11px; }
+      .size-pill-edit { display: none; }
+      
+      .apple-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .btn-apple-ai {
+        padding: 3px 8px;
+        height: 32px;
+        font-size: 11px;
+        gap: 3px;
+        border-radius: 999px;
+      }
+      .btn-apple-glass {
+        padding: 3px 8px;
+        height: 32px;
+        font-size: 11px;
+        border-radius: 999px;
+      }
+      #header-doors-label { display: none; } /* Only show 🚪 icon on mobile */
+
+      /* Notification Toast positioned cleanly below header */
+      #status-toast {
+        top: 52px;
+        font-size: 11px;
+        padding: 5px 12px;
+        max-width: 90vw;
+      }
+
+      /* Clean Bottom Dock (Fades out when item is selected so zero overlap) */
       .apple-dock-container {
-        bottom: 14px;
-        width: calc(100vw - 20px);
+        bottom: 10px;
+        width: calc(100vw - 16px);
         justify-content: center;
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+      }
+      body.item-selected .apple-dock-container {
+        transform: translateY(100px);
+        opacity: 0;
+        pointer-events: none;
       }
       .apple-dock {
-        padding: 5px 8px;
+        padding: 4px 6px;
         gap: 4px;
         overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        max-width: 100vw;
       }
+      .apple-dock::-webkit-scrollbar { display: none; }
       .dock-btn {
-        padding: 6px 10px;
+        padding: 5px 8px;
         font-size: 11px;
         gap: 4px;
+        height: 36px;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
       .apple-camera-dock { display: none; }
-      
+
+      /* Relocated Ultra-Compact Mobile Sizing Controller Dock */
       .apple-inspector-panel {
         top: auto;
-        bottom: 74px;
-        right: 12px;
-        left: 12px;
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
         width: auto;
-        max-height: 48vh;
-        border-radius: 18px 18px 12px 12px;
+        max-width: 480px;
+        margin: 0 auto;
+        max-height: 144px;
+        border-radius: 20px;
+        padding: 8px 12px;
+        gap: 4px;
+        background: rgba(20, 20, 24, 0.94);
+        backdrop-filter: blur(32px) saturate(180%);
+        -webkit-backdrop-filter: blur(32px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+        z-index: 1300;
+        transform: translateY(20px);
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, max-height 0.25s ease;
+      }
+      .apple-inspector-panel.visible {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      
+      .mobile-drag-handle {
+        display: block;
+        width: 32px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.30);
+        border-radius: 2px;
+        margin: 0 auto 4px auto;
+        cursor: pointer;
+      }
+      
+      .inspector-header {
+        padding-bottom: 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .inspector-title-box { gap: 6px; }
+      .inspector-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 14px;
+        border-radius: 8px;
+      }
+      .inspector-name {
+        font-size: 13px;
+        line-height: 1.1;
+      }
+      .inspector-subtitle {
+        font-size: 10px;
+        color: #a49487;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 140px;
+        display: block;
+      }
+      .btn-inspector-dup {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 11px;
+        gap: 4px;
+        border-radius: 7px;
+      }
+      .btn-inspector-trash, .btn-inspector-close {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+      }
+
+      /* Segmented Control Tabs for Mobile */
+      .mobile-inspector-tabs {
+        display: flex;
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        padding: 2px;
+        border-radius: 9px;
+        margin-bottom: 2px;
+      }
+      .mobile-tab-btn {
+        flex: 1;
+        background: none;
+        border: none;
+        color: #a49487;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 6px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        white-space: nowrap;
+        text-align: center;
+      }
+      .mobile-tab-btn.active {
+        background: rgba(212, 175, 55, 0.22);
+        color: #ffd700;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      .inspector-controls-stack {
+        gap: 0;
+      }
+      .inspector-control-card {
+        padding: 2px 4px;
+        background: none;
+        border: none;
+        gap: 3px;
+      }
+      .control-header-row {
+        margin-bottom: 1px;
+      }
+      .control-label {
+        font-size: 11px;
+        color: #c7beba;
+      }
+      .control-badge {
+        font-size: 12px;
+        font-weight: 700;
+        color: #ffd700;
+      }
+      .slider-touch-row {
+        gap: 8px;
+      }
+      .btn-stepper {
+        width: 32px;
+        height: 32px;
+        font-size: 17px;
+        border-radius: 8px;
+      }
+      .apple-range {
+        height: 5px;
+      }
+      .apple-range::-webkit-slider-thumb {
+        width: 22px;
+        height: 22px;
+      }
+      
+      .inspector-presets-card {
+        padding: 2px 0;
+        gap: 3px;
+      }
+      .presets-section-title { display: none; }
+      .segmented-presets {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 5px;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .segmented-presets::-webkit-scrollbar { display: none; }
+      .dock-preset-btn {
+        padding: 5px 8px;
+        font-size: 11px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Minimized Compact Pill Mode */
+      .apple-inspector-panel.mobile-minimized {
+        height: 42px !important;
+        max-height: 42px !important;
+        overflow: hidden !important;
+        padding: 5px 12px !important;
+      }
+      .apple-inspector-panel.mobile-minimized .inspector-controls-stack,
+      .apple-inspector-panel.mobile-minimized .mobile-inspector-tabs {
+        display: none !important;
       }
     }
 
@@ -1982,7 +2324,7 @@
     <!-- Center Clean Dimension Badge (Click to Change Size) -->
     <div class="apple-size-pill" id="btn-header-size" onclick="openDimensionsModal()" title="Click to Customize Almirah Dimensions">
       <span class="size-pill-icon">📐</span>
-      <span class="size-pill-text" id="header-size-summary">7' 0" × 8' 0" × 2' 0"</span>
+      <span class="size-pill-text" id="header-size-summary">7' × 8' × 2'</span>
       <span class="size-pill-edit">Edit Size ▾</span>
     </div>
 
@@ -2299,6 +2641,11 @@
       <button class="dock-btn" id="btn-open-stone-calc" onclick="openStoneCalculator()" title="Calculate Exact 1" Granite Slabs Needed">
         <span class="dock-btn-icon">💎</span>
         <span class="dock-btn-label">Stone Slabs</span>
+      </button>
+
+      <button class="dock-btn mobile-only" id="btn-mobile-view-toggle" onclick="toggleMobileCameraView()" title="Toggle Front Elevation / 3D Orbit">
+        <span class="dock-btn-icon" id="mobile-view-icon">👁️</span>
+        <span class="dock-btn-label" id="mobile-view-label">3D Orbit</span>
       </button>
     </nav>
 
@@ -3428,28 +3775,162 @@
       }
     }
 
-    // Select Item and Show Dock
+    // =========================================================================
+    // MOBILE INSPECTOR TABS & ERGONOMIC CONTROLS
+    // =========================================================================
+    let isMobileInspectorMinimized = false;
+
+    function toggleMobileInspectorMinimize() {
+      const dock = document.getElementById('inspector-dock');
+      if (!dock) return;
+      isMobileInspectorMinimized = !isMobileInspectorMinimized;
+      if (isMobileInspectorMinimized) {
+        dock.classList.add('mobile-minimized');
+      } else {
+        dock.classList.remove('mobile-minimized');
+      }
+    }
+
+    function setupMobileInspectorTabs(item) {
+      const container = document.getElementById('mobile-inspector-tabs');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let tabs = [];
+      if (item.type === 'vertical_partition') {
+        tabs = [
+          { id: 'pos-x', label: '↔ Slide Left/Right', group: 'dock-group-pos-x' },
+          { id: 'height', label: '↕ Resize Height', group: 'dock-group-height' },
+          { id: 'presets', label: '⚡ Presets', group: 'dock-presets-card' }
+        ];
+      } else if (item.type === 'horizontal_partition' || item.type === 'folded_shelf' || item.type === 'loft_shelf') {
+        tabs = [
+          { id: 'pos-z', label: '↕ Elevation', group: 'dock-group-pos-z' },
+          { id: 'width', label: '↔ Resize Width', group: 'dock-group-width' },
+          { id: 'presets', label: '⚡ Presets', group: 'dock-presets-card' }
+        ];
+      } else {
+        tabs = [
+          { id: 'pos-x', label: '↔ Position', group: 'dock-group-pos-x' },
+          { id: 'pos-z', label: '↕ Elevation', group: 'dock-group-pos-z' },
+          { id: 'width', label: '↔ Width', group: 'dock-group-width' },
+          { id: 'height', label: '↕ Height', group: 'dock-group-height' }
+        ];
+      }
+
+      tabs.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'mobile-tab-btn' + (idx === 0 ? ' active' : '');
+        btn.innerText = t.label;
+        btn.onclick = () => activateMobileInspectorTab(t.group, btn);
+        container.appendChild(btn);
+      });
+
+      // Activate first tab by default on mobile
+      if (tabs.length > 0 && window.innerWidth <= 768) {
+        activateMobileInspectorTab(tabs[0].group, container.children[0]);
+      }
+    }
+
+    function activateMobileInspectorTab(groupId, activeBtn) {
+      if (window.innerWidth <= 768) {
+        const allGroups = [
+          'dock-group-pos-x',
+          'dock-group-pos-z',
+          'dock-group-height',
+          'dock-group-width',
+          'dock-presets-card'
+        ];
+        allGroups.forEach(gId => {
+          const el = document.getElementById(gId);
+          if (el) {
+            if (gId === groupId) {
+              el.style.display = gId === 'dock-presets-card' ? 'block' : 'flex';
+            } else {
+              el.style.display = 'none';
+            }
+          }
+        });
+
+        const container = document.getElementById('mobile-inspector-tabs');
+        if (container) {
+          Array.from(container.children).forEach(b => b.classList.remove('active'));
+          if (activeBtn) activeBtn.classList.add('active');
+        }
+      }
+    }
+
+    let isMobileFrontView = true;
+    function toggleMobileCameraView() {
+      isMobileFrontView = !isMobileFrontView;
+      const label = document.getElementById('mobile-view-label');
+      const icon = document.getElementById('mobile-view-icon');
+      if (isMobileFrontView) {
+        switchToFrontView();
+        if (label) label.innerText = "3D View";
+        if (icon) icon.innerText = "👁️";
+      } else {
+        switchToPerspectiveView();
+        if (label) label.innerText = "Front View";
+        if (icon) icon.innerText = "📐";
+      }
+    }
+
+    // Select Item and Show Dock (With Mobile Stage Shift)
     function selectCustomItem(item) {
       selectedItem = item;
       const dock = document.getElementById('inspector-dock');
       if (!dock || !item) return;
 
+      document.body.classList.add('item-selected');
+      isMobileInspectorMinimized = false;
+      dock.classList.remove('mobile-minimized');
       dock.classList.add('visible');
       document.getElementById('dock-item-icon').innerText = item.icon || "📦";
       document.getElementById('dock-item-name').innerText = item.name;
 
-      // Show/hide dimension sliders depending on whether it's a fixed thickness slab or resizable slot
-      const wGroup = document.getElementById('dock-group-width');
-      const hGroup = document.getElementById('dock-group-height');
-      if (item.type === 'vertical_partition') {
-        wGroup.style.display = 'none'; // thickness is fixed 1" granite
-        hGroup.style.display = 'flex';
-      } else if (item.type === 'horizontal_partition' || item.type === 'folded_shelf' || item.type === 'loft_shelf') {
-        wGroup.style.display = 'flex';
-        hGroup.style.display = 'none'; // thickness is fixed 1" granite
+      if (window.innerWidth > 768) {
+        // Desktop: show all relevant cards in vertical stack
+        const wGroup = document.getElementById('dock-group-width');
+        const hGroup = document.getElementById('dock-group-height');
+        const xGroup = document.getElementById('dock-group-pos-x');
+        const zGroup = document.getElementById('dock-group-pos-z');
+        const pCard = document.getElementById('dock-presets-card');
+        if (xGroup) xGroup.style.display = 'flex';
+        if (zGroup) zGroup.style.display = 'flex';
+        if (pCard) pCard.style.display = 'block';
+        if (item.type === 'vertical_partition') {
+          if (wGroup) wGroup.style.display = 'none';
+          if (hGroup) hGroup.style.display = 'flex';
+        } else if (item.type === 'horizontal_partition' || item.type === 'folded_shelf' || item.type === 'loft_shelf') {
+          if (wGroup) wGroup.style.display = 'flex';
+          if (hGroup) hGroup.style.display = 'none';
+        } else {
+          if (wGroup) wGroup.style.display = 'flex';
+          if (hGroup) hGroup.style.display = 'flex';
+        }
       } else {
-        wGroup.style.display = 'flex';
-        hGroup.style.display = 'flex';
+        // Mobile: Elevate almirah so 100% of it is unobstructed above the compact controller
+        const W = currentDimensions.width;
+        const H = currentDimensions.height;
+        const targetZ = getOptimalCameraZ(W, H) * 1.10;
+        const targetY = H * 0.40;
+        gsap.to(camera.position, {
+          x: W / 2.0,
+          y: targetY,
+          z: targetZ,
+          duration: 0.5,
+          ease: "power2.out",
+          onUpdate: () => controls.update()
+        });
+        gsap.to(controls.target, {
+          x: W / 2.0,
+          y: targetY,
+          z: currentDimensions.depth / 2.0,
+          duration: 0.5,
+          ease: "power2.out"
+        });
+        setupMobileInspectorTabs(item);
       }
 
       buildDockPresets(item);
@@ -3457,11 +3938,37 @@
       updateSelectionHelper();
     }
 
-    // Deselect Item and Hide Dock
+    // Deselect Item and Hide Dock (Restores Camera Framing on Mobile)
     function deselectCustomItem() {
       selectedItem = null;
+      document.body.classList.remove('item-selected');
       const dock = document.getElementById('inspector-dock');
-      if (dock) dock.classList.remove('visible');
+      if (dock) {
+        dock.classList.remove('visible');
+        dock.classList.remove('mobile-minimized');
+      }
+      if (window.innerWidth <= 768 && typeof controls !== 'undefined' && controls) {
+        // Restore normal camera framing
+        const W = currentDimensions.width;
+        const H = currentDimensions.height;
+        const targetZ = getOptimalCameraZ(W, H);
+        const targetY = H * 0.52;
+        gsap.to(camera.position, {
+          x: W / 2.0,
+          y: targetY,
+          z: targetZ,
+          duration: 0.5,
+          ease: "power2.out",
+          onUpdate: () => controls.update()
+        });
+        gsap.to(controls.target, {
+          x: W / 2.0,
+          y: targetY,
+          z: currentDimensions.depth / 2.0,
+          duration: 0.5,
+          ease: "power2.out"
+        });
+      }
       if (selectionBoxMesh) {
         scene.remove(selectionBoxMesh);
         selectionBoxMesh.geometry.dispose();
@@ -3532,7 +4039,17 @@
       const xInfo = mToFtIn(selectedItem.x);
       const zInfo = mToFtIn(selectedItem.z - PLINTH_H);
 
-      document.getElementById('dock-dim-badge').innerText = `Width: ${wInfo.text} | Height: ${hInfo.text} | Pos: X ${xInfo.text}, Z ${zInfo.text}`;
+      if (window.innerWidth <= 768) {
+        if (selectedItem.type === 'vertical_partition') {
+          document.getElementById('dock-dim-badge').innerText = `Pos: ${xInfo.text} • H: ${hInfo.text}`;
+        } else if (selectedItem.type === 'horizontal_partition' || selectedItem.type === 'folded_shelf') {
+          document.getElementById('dock-dim-badge').innerText = `Pos: ${zInfo.text} • W: ${wInfo.text}`;
+        } else {
+          document.getElementById('dock-dim-badge').innerText = `${wInfo.text} × ${hInfo.text}`;
+        }
+      } else {
+        document.getElementById('dock-dim-badge').innerText = `Width: ${wInfo.text} | Height: ${hInfo.text} | Pos: X ${xInfo.text}, Z ${zInfo.text}`;
+      }
 
       document.getElementById('dock-val-x').innerText = xInfo.text;
       document.getElementById('dock-val-z').innerText = zInfo.text;
@@ -3938,7 +4455,16 @@
       const hh = document.getElementById('header-h'); if (hh) hh.innerText = hInfo.text;
       const hd = document.getElementById('header-d'); if (hd) hd.innerText = dInfo.text;
       const sumElem = document.getElementById('header-size-summary');
-      if (sumElem) sumElem.innerText = `${wInfo.text} × ${hInfo.text} × ${dInfo.text}`;
+      if (sumElem) {
+        if (window.innerWidth <= 768) {
+          const wFt = Math.round(currentDimensions.width * 3.28084);
+          const hFt = Math.round(currentDimensions.height * 3.28084);
+          const dFt = Math.round(currentDimensions.depth * 3.28084);
+          sumElem.innerText = `${wFt}' × ${hFt}' × ${dFt}'`;
+        } else {
+          sumElem.innerText = `${wInfo.text} × ${hInfo.text} × ${dInfo.text}`;
+        }
+      }
     }
 
     function getOptimalCameraZ(W, H) {
@@ -4739,6 +5265,9 @@
 
   <!-- Apple Right-Side Inspector Panel (Leaves 3D Slab View 100% Unobstructed) -->
   <aside id="inspector-dock" class="apple-inspector-panel">
+    <!-- Mobile Drag / Minimize Handle -->
+    <div class="mobile-drag-handle" onclick="toggleMobileInspectorMinimize()" title="Tap to Minimize / Expand"></div>
+
     <!-- Header: Title & Actions -->
     <div class="inspector-header">
       <div class="inspector-title-box">
@@ -4760,10 +5289,13 @@
       </div>
     </div>
 
-    <!-- Clean Vertical Controls Stack -->
+    <!-- Mobile Segmented Mode Tabs (Position / Sizing / Presets) -->
+    <div class="mobile-inspector-tabs" id="mobile-inspector-tabs"></div>
+
+    <!-- Controls Stack -->
     <div class="inspector-controls-stack">
-      <!-- Quick Duplicate Action Bar -->
-      <div style="display: flex; gap: 8px; margin-bottom: 4px;">
+      <!-- Quick Duplicate Action Bar (Desktop only) -->
+      <div class="desktop-duplicate-bar desktop-only" style="display: flex; gap: 8px; margin-bottom: 4px;">
         <button class="btn-inspector-dup" style="flex: 1; height: 34px; justify-content: center; font-size: 13px; font-weight: 600; background: rgba(212, 175, 55, 0.14); border-color: rgba(212, 175, 55, 0.35); color: #ffd700;" onclick="duplicateSelectedItem()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
           <span>Duplicate Slab</span>
